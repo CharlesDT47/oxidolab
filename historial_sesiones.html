@@ -39,6 +39,13 @@ header.top .tec-sel button::before{content:"";width:10px;height:10px;border-radi
 header.top .tec-sel button[data-t=frap]::before{background:#3F5FD4}
 header.top .tec-sel button.act{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
 header.top .tec-sel button:hover{filter:none;color:var(--ink)}
+header.top .tec-sel button.prox{color:var(--ink3);font-weight:400;padding-left:10px}
+header.top .tec-sel button.prox::before{background:transparent;border:1.5px dashed #9FB2B6;width:8px;height:8px}
+header.top .tec-sel button.prox small{font-size:11px;background:var(--line2);color:var(--ink2);border-radius:99px;padding:1px 7px;font-weight:700}
+.roadmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:18px}
+.roadmap > div{border:1.5px dashed #B5C6C9;border-radius:12px;padding:18px;background:transparent}
+.roadmap h3{margin:0 0 6px;font-size:18px}.roadmap p{margin:0;color:var(--ink2);font-size:15px}
+.roadmap .estado{display:inline-block;font-size:12.5px;font-weight:700;color:var(--ink2);background:var(--line2);border-radius:99px;padding:2px 10px;margin-bottom:10px}
 nav.menu{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
 nav.menu a{color:var(--ink2);text-decoration:none;padding:7px 9px;font-size:14.5px;border-bottom:2px solid transparent}
 nav.menu a:hover{color:var(--ink)}
@@ -142,7 +149,15 @@ footer.pie a{color:var(--ink2)}
 .plan-gratis{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--card)}
 .plan-gratis .precio .monto{font-size:40px}
 .estado-pro{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:var(--acc-bg);border-radius:12px;padding:16px 20px;margin-bottom:20px}
-@media (max-width:860px){.hero,.muro,.planes{grid-template-columns:1fr}.flujo{grid-template-columns:1fr 1fr}header.top{position:static}nav.menu{margin-left:0;flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}nav.menu a{white-space:nowrap}}
+.ej{display:grid;grid-template-columns:.85fr 1.15fr;gap:34px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line2)}
+.ej-txt h3{font-size:21px;margin:0 0 8px;letter-spacing:-.3px}.ej-txt p{color:var(--ink2);margin:0 0 10px;max-width:60ch}
+.ej-nota{font-size:14.5px;border-left:3px solid var(--acc2);padding-left:12px}
+.ej > *{min-width:0}.extras li{min-width:0}
+.ej-vis{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.ej-fig{margin:0}.ej-fig svg{width:100%;height:auto;display:block}.ej-fig figcaption{font-size:13.5px;color:var(--ink3);margin-top:8px}
+.ej-tabla td,.ej-tabla th{padding:7px 8px;font-size:14.5px}
+.extras{padding-left:20px;margin:6px 0 0;display:grid;grid-template-columns:1fr 1fr;column-gap:34px}.extras li{margin:6px 0;color:var(--ink2)}.extras b{color:var(--ink)}
+@media (max-width:860px){.ej{grid-template-columns:1fr;gap:16px}.extras{grid-template-columns:1fr}.hero,.muro,.planes{grid-template-columns:1fr}.flujo{grid-template-columns:1fr 1fr}header.top{position:static}header.top .tec-sel{overflow-x:auto;max-width:100%;scrollbar-width:none}header.top .tec-sel button{white-space:nowrap}nav.menu{margin-left:0;flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}nav.menu a{white-space:nowrap}}
 @media (max-width:520px){h1{font-size:27px}.flujo{grid-template-columns:1fr}.activar{flex-direction:column;align-items:stretch}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{
@@ -154,7 +169,7 @@ footer.pie a{color:var(--ink2)}
 <body>
 <script>try{var t=JSON.parse(localStorage.getItem('oxl.tecnica'));if(t==='frap')document.body.dataset.tec='frap';}catch(e){}</script>
 <header class="top"><div class="in"><a class="marca" href="index.html"><svg viewBox="0 0 34 26" aria-hidden="true"><rect x=".75" y=".75" width="32.5" height="24.5" rx="5" fill="#fff" stroke="#B9CBCD" stroke-width="1.5"/><circle cx="8" cy="8.5" r="3.6" fill="#0F7A6F"/><circle cx="17" cy="8.5" r="3.6" fill="#4FB3A6"/><circle cx="26" cy="8.5" r="3.6" fill="#A9D9D2"/><circle cx="8" cy="17.5" r="3.6" fill="#2340A8"/><circle cx="17" cy="17.5" r="3.6" fill="#7A8FDB"/><circle cx="26" cy="17.5" r="3.6" fill="#E3EAF7"/></svg><span>OxidoLab<small>Capacidad antioxidante</small></span></a>
-<div class="tec-sel" id="tecSel" role="group" aria-label="Técnica"><button data-t="abts">ABTS</button><button data-t="frap">FRAP</button></div>
+<div class="tec-sel" id="tecSel" role="group" aria-label="Técnica"><button data-t="abts">ABTS</button><button data-t="frap">FRAP</button><button class="prox" data-prox="Lipoperoxidación" title="En desarrollo">Lipoperoxidación <small>pronto</small></button><button class="prox" data-prox="ELISA" title="En desarrollo">ELISA <small>pronto</small></button></div>
 <nav class="menu"><a href="index.html">Inicio</a><a href="protocolo_ABTS.html">Protocolo</a><a href="calculadora_ABTS_kawaii.html">Preparación</a><a href="graficadora_curva_ABTS.html">Curva</a><a href="analisis_muestras_ABTS.html">Fluidos biológicos</a><a href="analisis_fitoquimica_ABTS.html">Extractos</a><a href="convertidor_unidades.html">Unidades</a><a href="exportar_metodos.html">Métodos</a><a href="reporte.html">Reporte</a><a href="historial_sesiones.html" class=act>Historial</a></nav></div></header>
 <main>
 <h1>Historial y control de calidad</h1>
@@ -240,6 +255,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </main>
 <footer class="pie"><span>OxidoLab. ABTS•+ según Re et al. (1999) y FRAP según Benzie y Strain (1996), en microplaca. Herramienta de cálculo para investigación; no es un dispositivo de diagnóstico.</span>
 <span>Dudas o soporte: <a href="https://wa.me/525512429096" target="_blank" rel="noopener">WhatsApp 55 1242 9096</a></span></footer>
+<script src="config.js"></script>
 <script>/* ==========================================================================
    OxidoLab · núcleo ABTS
    Protocolo estándar, fórmulas, almacenamiento y gráficas SVG.
@@ -530,12 +546,8 @@ function convertir(valor, de_, a_, grupo) { const U = UNIDADES[grupo]; if (!U ||
    Claves mensuales firmadas (ECDSA P-256). La app solo tiene la llave PÚBLICA: puede comprobar una clave,
    pero no crearla. Las claves se crean con el generador privado (no se publica).
    Formato: OXL1-<base64url( "AAAAMMDD|ID" + firma de 64 bytes )> ; AAAAMMDD = último día de acceso. */
-const CONFIG = {
-  precio: 100,                      // MXN por mes
-  linkSuscripcion: '',              // link del plan de suscripción de Mercado Pago (pegar aquí cuando exista)
-  whatsapp: '525512429096',         // 52 + 10 dígitos
-  sitio: 'https://charlesdt47.github.io/oxidolab/'
-};
+// Configuración de venta: vive en config.js (se puede editar sin volver a armar la app)
+const CONFIG = Object.assign({ precio: 100, linkSuscripcion: '', whatsapp: '525512429096', sitio: 'https://charlesdt47.github.io/oxidolab/' }, W.OXIDOLAB_CONFIG || {});
 const LLAVE_PUBLICA = 'BJpKniqCjpYqbshD8GLiEvyqoxZV5Y5J/PSVHFMqZokjIiIS/03Gud6EuIPPGFkM2hnToRE7iRQEsQK16FSCw/o=';
 const b64u = { dec(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; const b = atob(s); return Uint8Array.from(b, c => c.charCodeAt(0)); } };
 function hoyAAAAMMDD() { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
@@ -676,6 +688,6 @@ W.OXL = { acc, PM, TEC, PROTOCOLO_FRAP, tecnica, setTecnica, clave, senal, clasi
   evaluarMuestra, porMasa, UNIDADES, convertir, REFS, grafica, esc, descargar, csv, aviso, fechaCorta };
 })(window);
 </script>
-<script>(function(){const t=OXL.tecnica();document.body.dataset.tec=t;document.querySelectorAll('#tecSel button').forEach(b=>{b.classList.toggle('act',b.dataset.t===t);b.setAttribute('aria-pressed',b.dataset.t===t);b.onclick=()=>{if(b.dataset.t!==t){OXL.setTecnica(b.dataset.t);location.reload();}};});
+<script>(function(){const t=OXL.tecnica();document.body.dataset.tec=t;document.querySelectorAll('#tecSel button.prox').forEach(b=>{b.onclick=()=>OXL.aviso(b.dataset.prox+' está en desarrollo y llegará pronto a OxidoLab.');});document.querySelectorAll('#tecSel button[data-t]').forEach(b=>{b.classList.toggle('act',b.dataset.t===t);b.setAttribute('aria-pressed',b.dataset.t===t);b.onclick=()=>{if(b.dataset.t!==t){OXL.setTecnica(b.dataset.t);location.reload();}};});
 const m=document.querySelector('.marca small');if(m){const l=OXL.licencia();m.textContent=OXL.esPro()?'Pro activo':'Versión gratis';}})();</script>
 </body></html>
