@@ -20,7 +20,6 @@
   --ok:#1E7B3A;--ok-bg:#E6F4EA;--warn:#995500;--warn-bg:#FFF2DC;--err:#B42318;--err-bg:#FCEBE9;
   --r:10px;--sans:'Atkinson Next',"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--mono:var(--sans);
 }
-body[data-tec=frap]{--acc:#2340A8;--acc2:#3F5FD4;--acc-bg:#E7ECFB;--acc-ink:#182D78}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
@@ -33,19 +32,19 @@ header.top .in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:
 .marca{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:800;font-size:18px;letter-spacing:-.2px}
 .marca svg{width:34px;height:26px}
 .marca small{display:block;font-weight:400;font-size:12px;color:var(--ink3);letter-spacing:0}
-header.top .tec-sel{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;background:var(--paper)}
-header.top .tec-sel button{background:transparent;border:0;color:var(--ink2);padding:5px 14px 5px 11px;font-size:14px;font-weight:700;border-radius:999px;display:flex;align-items:center;gap:7px}
-header.top .tec-sel button::before{content:"";width:10px;height:10px;border-radius:50%;background:#16A091}
-header.top .tec-sel button[data-t=frap]::before{background:#3F5FD4}
-header.top .tec-sel button.act{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
-header.top .tec-sel button:hover{filter:none;color:var(--ink)}
-header.top .tec-sel button.prox{color:var(--ink3);font-weight:400;padding-left:10px}
-header.top .tec-sel button.prox::before{background:transparent;border:1.5px dashed #9FB2B6;width:8px;height:8px}
-header.top .tec-sel button.prox small{font-size:11px;background:var(--line2);color:var(--ink2);border-radius:99px;padding:1px 7px;font-weight:700}
-.roadmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:18px}
-.roadmap > div{border:1.5px dashed #B5C6C9;border-radius:12px;padding:18px;background:transparent}
-.roadmap h3{margin:0 0 6px;font-size:18px}.roadmap p{margin:0;color:var(--ink2);font-size:15px}
-.roadmap .estado{display:inline-block;font-size:12.5px;font-weight:700;color:var(--ink2);background:var(--line2);border-radius:99px;padding:2px 10px;margin-bottom:10px}
+.tec-menu{position:relative}
+.tec-menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 12px;font-weight:800;font-size:15px;background:var(--paper)}
+.tec-menu summary::-webkit-details-marker{display:none}
+.tec-menu summary .punto{width:11px;height:11px;border-radius:50%;background:var(--acc)}
+.tec-menu summary .flecha{color:var(--ink3);font-size:12px}
+.tec-menu[open] summary{border-color:var(--acc)}
+.tec-lista{position:absolute;top:calc(100% + 6px);left:0;z-index:30;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;min-width:270px;box-shadow:0 10px 30px rgba(20,35,43,.14)}
+.tec-lista button{display:block;width:100%;text-align:left;background:transparent;border:0;color:var(--ink);font-weight:700;padding:8px 10px;border-radius:8px;font-size:15px}
+.tec-lista button small{display:block;font-weight:400;font-size:12.5px;color:var(--ink3)}
+.tec-lista button:hover{background:var(--paper);filter:none}
+.tec-lista button.act{background:var(--acc-bg);color:var(--acc-ink)}
+.tec-lista button.prox{color:var(--ink3);cursor:default}
+.tec-lista button.sep{border-top:1px solid var(--line2);border-radius:0 0 8px 8px;margin-top:4px;padding-top:10px}
 nav.menu{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
 nav.menu a{color:var(--ink2);text-decoration:none;padding:7px 9px;font-size:14.5px;border-bottom:2px solid transparent}
 nav.menu a:hover{color:var(--ink)}
@@ -161,7 +160,7 @@ footer.pie a{color:var(--ink2)}
 .ej-fig{margin:0}.ej-fig svg{width:100%;height:auto;display:block}.ej-fig figcaption{font-size:13.5px;color:var(--ink3);margin-top:8px}
 .ej-tabla td,.ej-tabla th{padding:7px 8px;font-size:14.5px}
 .extras{padding-left:20px;margin:6px 0 0;display:grid;grid-template-columns:1fr 1fr;column-gap:34px}.extras li{margin:6px 0;color:var(--ink2)}.extras b{color:var(--ink)}
-@media (max-width:860px){.ej{grid-template-columns:1fr;gap:16px}.extras{grid-template-columns:1fr}.hero,.muro,.planes{grid-template-columns:1fr}.flujo{grid-template-columns:1fr 1fr}header.top{position:static}header.top .tec-sel{overflow-x:auto;max-width:100%;scrollbar-width:none}header.top .tec-sel button{white-space:nowrap}nav.menu{margin-left:0;flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}nav.menu a{white-space:nowrap}}
+@media (max-width:860px){.ej{grid-template-columns:1fr;gap:16px}.extras{grid-template-columns:1fr}.hero,.muro,.planes{grid-template-columns:1fr}.flujo{grid-template-columns:1fr 1fr}header.top{position:static}nav.menu{margin-left:0;flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}nav.menu a{white-space:nowrap}}
 @media (max-width:520px){h1{font-size:27px}.flujo{grid-template-columns:1fr}.activar{flex-direction:column;align-items:stretch}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{
@@ -171,13 +170,16 @@ footer.pie a{color:var(--ink2)}
 }
 </style></head>
 <body>
-<script>try{var t=JSON.parse(localStorage.getItem('oxl.tecnica'));if(t==='frap')document.body.dataset.tec='frap';}catch(e){}</script>
+<script>try{var t=JSON.parse(localStorage.getItem('oxl.tecnica'))||'abts',C={abts:['#0F7A6F','#16A091','#E2F2EF','#0A5049'],frap:['#2340A8','#3F5FD4','#E7ECFB','#182D78'],dpph:['#7B3F98','#9A5BB8','#F2E9F7','#542869'],folin:['#1B6E8F','#2E8DB3','#E3F1F7','#114A61'],bradford:['#3F51B5','#5C6BC0','#E8EAF8','#2A3780']}[t];if(C){var s=document.body.style;s.setProperty('--acc',C[0]);s.setProperty('--acc2',C[1]);s.setProperty('--acc-bg',C[2]);s.setProperty('--acc-ink',C[3]);document.body.dataset.tec=t;}}catch(e){}</script>
 <header class="top"><div class="in"><a class="marca" href="index.html"><svg viewBox="0 0 34 26" aria-hidden="true"><rect x=".75" y=".75" width="32.5" height="24.5" rx="5" fill="#fff" stroke="#B9CBCD" stroke-width="1.5"/><circle cx="8" cy="8.5" r="3.6" fill="#0F7A6F"/><circle cx="17" cy="8.5" r="3.6" fill="#4FB3A6"/><circle cx="26" cy="8.5" r="3.6" fill="#A9D9D2"/><circle cx="8" cy="17.5" r="3.6" fill="#2340A8"/><circle cx="17" cy="17.5" r="3.6" fill="#7A8FDB"/><circle cx="26" cy="17.5" r="3.6" fill="#E3EAF7"/></svg><span>OxidoLab<small>Capacidad antioxidante</small></span></a>
-<div class="tec-sel" id="tecSel" role="group" aria-label="Técnica"><button data-t="abts">ABTS</button><button data-t="frap">FRAP</button><button class="prox" data-prox="Lipoperoxidación" title="En desarrollo">Lipoperoxidación <small>pronto</small></button><button class="prox" data-prox="ELISA" title="En desarrollo">ELISA <small>pronto</small></button></div>
+<details class="tec-menu" id="tecMenu"><summary aria-label="Cambiar técnica"><span class="punto"></span><span id="tecNombre">ABTS</span><span class="flecha" aria-hidden="true">▾</span></summary>
+<div class="tec-lista" role="menu"><button data-t="abts">ABTS<small>Radical ABTS•+ · 734 nm</small></button><button data-t="frap">FRAP<small>Poder reductor del hierro · 593 nm</small></button><button data-t="dpph">DPPH<small>Radical DPPH• · 517 nm</small></button><button data-t="folin">Fenoles totales<small>Folin-Ciocalteu · 765 nm</small></button><button data-t="bradford">Proteínas<small>Bradford · 595 nm</small></button>
+<button class="prox sep" data-prox="Lipoperoxidación" disabled>Lipoperoxidación<small>En desarrollo</small></button><button class="prox" data-prox="ELISA" disabled>ELISA<small>En desarrollo</small></button></div></details>
 <nav class="menu"><a href="index.html">Inicio</a><a href="protocolo_ABTS.html" class=act>Protocolo</a><a href="calculadora_ABTS_kawaii.html">Preparación</a><a href="graficadora_curva_ABTS.html">Curva</a><a href="analisis_muestras_ABTS.html">Fluidos biológicos</a><a href="analisis_fitoquimica_ABTS.html">Extractos</a><a href="convertidor_unidades.html">Unidades</a><a href="exportar_metodos.html">Métodos</a><a href="reporte.html">Reporte</a><a href="historial_sesiones.html">Historial</a></nav></div></header>
 <main>
 <h1 id="tit">Protocolo ABTS•+ en microplaca</h1>
 <p class="sub">Protocolo estándar de la app. Todos los módulos calculan con estos valores; si cambias algo aquí, se actualiza en todos lados.</p>
+
 
 <div class="card">
   <h2>Resumen del ensayo</h2>
@@ -239,6 +241,7 @@ footer.pie a{color:var(--ink2)}
 document.addEventListener('DOMContentLoaded', () => {
   if (!OXL.requierePro('El protocolo completo')) return;
   const O = OXL, $ = id => document.getElementById(id);
+  if (OXT.esGenerica(O.tecnica())) return OXT.protocoloGenerico();
   if (O.tecnica() === 'frap') return protocoloFRAP();
   const CAMPOS = [
     ['vRad', 'ABTS•+ por pozo', 'µL'], ['vMuestra', 'Muestra/estándar por pozo', 'µL'], ['tLectura', 'Tiempo de lectura', 'min'], ['temp', 'Temperatura de lectura', '°C'],
@@ -308,7 +311,7 @@ document.addEventListener('DOMContentLoaded', () => {
         let t = '';
         if (c <= 3) t = ri < est.length ? `S${ri}` : 'Ctrl';
         else t = `M${ri * 3 + Math.floor((c - 4) / 3) + 1}`;
-        h += `<td style="font-size:12px;text-align:center;${c <= 3 ? 'background:#f1ebff' : ''}">${t}</td>`;
+        h += `<td style="font-size:12px;text-align:center;${c <= 3 ? 'background:var(--acc-bg)' : ''}">${t}</td>`;
       }
       h += '</tr>';
     });
@@ -406,7 +409,7 @@ LOD = 3.3 · s(y/x) / m   ·   LOQ = 10 · s(y/x) / m   (ICH Q2)`;
 </script>
 
 </main>
-<footer class="pie"><span>OxidoLab. ABTS•+ según Re et al. (1999) y FRAP según Benzie y Strain (1996), en microplaca. Herramienta de cálculo para investigación; no es un dispositivo de diagnóstico.</span>
+<footer class="pie"><span>OxidoLab. ABTS, FRAP, DPPH, fenoles totales y proteínas en microplaca, con protocolos publicados. Herramienta de cálculo para investigación; no es un dispositivo de diagnóstico.</span>
 <span>Dudas o soporte: <a href="https://wa.me/525512429096" target="_blank" rel="noopener">WhatsApp 55 1242 9096</a></span></footer>
 <script src="config.js"></script>
 <script>/* ==========================================================================
@@ -419,15 +422,28 @@ LOD = 3.3 · s(y/x) / m   ·   LOQ = 10 · s(y/x) / m   (ICH Q2)`;
 
 /* ---------------------------------------------------------------- constantes */
 const PM = { abts: 548.68, persulfato: 270.32, trolox: 250.29,            // g/mol (ABTS = sal diamónica)
-             tptz: 312.33, fecl3: 270.30, feso4: 278.01, acetato: 136.08 }; // FeCl3·6H2O, FeSO4·7H2O, acetato de sodio trihidratado
+             tptz: 312.33, fecl3: 270.30, feso4: 278.01, acetato: 136.08,
+             dpph: 394.32, galico: 170.12, galicoH2O: 188.13, carbonato: 105.99 }; // FeCl3·6H2O, FeSO4·7H2O, acetato de sodio trihidratado
 
 /* ---------------------------------------------------------------- técnicas */
 const TEC = {
   abts: { id: 'abts', nombre: 'ABTS•+', corto: 'ABTS', lambda: 734, eq: 'TE', eqLargo: 'equivalentes de Trolox', estandar: 'Trolox',
-          senal: 'inhibicion', ejeY: '% inhibición', ejeX: 'Trolox en el pozo (µM)', uL: 'µmol TE/L', mL_: 'mmol TE/L', uG: 'µmol TE/g', mgG: 'mg TE/g', pmEq: 250.29 },
+          senal: 'inhibicion', enPozo: true, ejeY: '% inhibición', ejeX: 'Trolox en el pozo (µM)', uL: 'µmol TE/L', mL_: 'mmol TE/L', uG: 'µmol TE/g', mgG: 'mg TE/g', pmEq: 250.29,
+          color: ['#0F7A6F', '#16A091', '#E2F2EF', '#0A5049'], placa: ['17867C', 'EEF6F4'] },
   frap: { id: 'frap', nombre: 'FRAP', corto: 'FRAP', lambda: 593, eq: 'Fe²⁺', eqLargo: 'equivalentes de Fe²⁺', estandar: 'FeSO₄·7H₂O',
-          senal: 'incremento', ejeY: 'ΔA₅₉₃ (muestra − blanco de reactivo)', ejeX: 'Fe²⁺ en el estándar (µM)', uL: 'µmol Fe²⁺/L', mL_: 'mmol Fe²⁺/L', uG: 'µmol Fe²⁺/g', mgG: 'mg Fe²⁺/g', pmEq: 55.845 }
+          senal: 'incremento', ejeY: 'ΔA₅₉₃ (muestra − blanco de reactivo)', ejeX: 'Fe²⁺ en el estándar (µM)', uL: 'µmol Fe²⁺/L', mL_: 'mmol Fe²⁺/L', uG: 'µmol Fe²⁺/g', mgG: 'mg Fe²⁺/g', pmEq: 55.845,
+          color: ['#2340A8', '#3F5FD4', '#E7ECFB', '#182D78'], placa: ['2340A8', 'EEF1FA'] },
+  dpph: { id: 'dpph', nombre: 'DPPH•', corto: 'DPPH', lambda: 517, eq: 'TE', eqLargo: 'equivalentes de Trolox', estandar: 'Trolox',
+          senal: 'inhibicion', ejeY: '% inhibición', ejeX: 'Trolox en el estándar (µM)', uL: 'µmol TE/L', mL_: 'mmol TE/L', uG: 'µmol TE/g', mgG: 'mg TE/g', pmEq: 250.29,
+          color: ['#7B3F98', '#9A5BB8', '#F2E9F7', '#542869'], placa: ['6E3191', 'F5EFC9'] },
+  folin: { id: 'folin', nombre: 'Fenoles totales (Folin-Ciocalteu)', corto: 'Fenoles', lambda: 765, eq: 'GAE', eqLargo: 'equivalentes de ácido gálico', estandar: 'ácido gálico', masa: true,
+          senal: 'incremento', ejeY: 'ΔA₇₆₅ (muestra − blanco)', ejeX: 'Ácido gálico en el estándar (µg/mL)', uL: 'µg GAE/mL', mL_: 'mg GAE/mL', uG: 'mg GAE/g', mgG: 'mg GAE/g', pmEq: 170.12,
+          color: ['#1B6E8F', '#2E8DB3', '#E3F1F7', '#114A61'], placa: ['1E4E8C', 'EEF1E0'] },
+  bradford: { id: 'bradford', nombre: 'Proteínas (Bradford)', corto: 'Proteínas', lambda: 595, eq: 'BSA', eqLargo: 'equivalentes de albúmina (BSA)', estandar: 'BSA', masa: true,
+          senal: 'incremento', ejeY: 'ΔA₅₉₅ (muestra − blanco)', ejeX: 'BSA en el estándar (µg/mL)', uL: 'µg proteína/mL', mL_: 'mg proteína/mL', uG: 'mg proteína/g', mgG: 'mg proteína/g', pmEq: 1,
+          color: ['#3F51B5', '#5C6BC0', '#E8EAF8', '#2A3780'], placa: ['2F3E9E', 'E8E1D2'] }
 };
+const ORDEN_TEC = ['abts', 'frap', 'dpph', 'folin', 'bradford'];
 const EPS_734 = 1.5e4;          // M⁻¹·cm⁻¹, ABTS•+ a 734 nm (Re et al., 1999)
 const AREA_POZO = 0.3696;       // cm², pozo de fondo plano de placa de 96 (diámetro ≈ 6.86 mm)
 
@@ -486,9 +502,42 @@ const PROTOCOLO_FRAP = {
   predil: { suero: 1, plasma: 1, saliva: 1, orina: 10, otro: 1 }
 };
 
+/* DPPH: Brand-Williams et al. (1995) en placa. 180 µL de DPPH• 0.1 mM en metanol + 20 µL de muestra o estándar,
+   30 min en oscuridad, lectura a 517 nm. Curva de Trolox en concentración del estándar (mismo volumen que la muestra). */
+const PROTOCOLO_DPPH = {
+  version: 1, formato: 'Placa de 96 pozos, fondo plano',
+  vRad: 180, vMuestra: 20, lambda: 517, tLectura: 30, temp: 25,
+  dpph_stock_mM: 1, dpph_stock_mL: 10, dpph_mM: 0.1, solvente: 'metanol',
+  trolox_mM: 2, trolox_mL: 10,
+  estandares: [0, 50, 100, 150, 200, 250, 300], vEstandar_uL: 500,
+  replicas: 3, r2_min: 0.995, cv_max: 10, inh_min: 20, inh_max: 80,
+  predil: { suero: 1, plasma: 1, saliva: 1, orina: 1, otro: 1 }
+};
+/* Folin-Ciocalteu: proporción de Ainsworth y Gillespie (2007) — muestra : F-C 10 % : Na2CO3 700 mM = 1 : 2 : 8 —
+   escalada a placa: 20 + 40 + 160 µL, 2 h a temperatura ambiente en oscuridad, lectura a 765 nm. Ácido gálico. */
+const PROTOCOLO_FOLIN = {
+  version: 1, formato: 'Placa de 96 pozos, fondo plano',
+  vRad: 200, vMuestra: 20, v_fc: 40, v_carb: 160, lambda: 765, tLectura: 120, temp: 25,
+  fc_pct: 10, carb_mM: 700, carb_mL: 50,
+  galico_ugmL: 1000, galico_mL: 10,
+  estandares: [0, 25, 50, 100, 150, 200, 250], vEstandar_uL: 500,
+  replicas: 3, r2_min: 0.995, cv_max: 10,
+  predil: { suero: 1, plasma: 1, saliva: 1, orina: 1, otro: 1 }
+};
+/* Bradford (1976) en placa: 5 µL de muestra + 250 µL de reactivo de Bradford 1x, 10 min a temperatura ambiente,
+   lectura a 595 nm. BSA de 0 a 1000 µg/mL (intervalo lineal en microplaca). */
+const PROTOCOLO_BRADFORD = {
+  version: 1, formato: 'Placa de 96 pozos, fondo plano',
+  vRad: 250, vMuestra: 5, lambda: 595, tLectura: 10, temp: 25,
+  bsa_ugmL: 2000, bsa_mL: 10, amortiguador: 'amortiguador de las muestras (p. ej. PBS)',
+  estandares: [0, 125, 250, 375, 500, 750, 1000], vEstandar_uL: 200,
+  replicas: 3, r2_min: 0.99, cv_max: 10,
+  predil: { suero: 100, plasma: 100, saliva: 1, orina: 1, otro: 1 }
+};
+
 /* ---------------------------------------------------------------- almacenamiento */
 const K = { ses: 'oxl.sesiones' };
-const pre = t => t === 'frap' ? 'oxl.frap.' : 'oxl.';            // ABTS conserva las claves de la versión anterior
+const pre = t => t === 'abts' ? 'oxl.' : `oxl.${t}.`;            // ABTS conserva las claves de la versión anterior
 const store = {
   get(k, def) { try { const v = localStorage.getItem(k); return v == null ? def : JSON.parse(v); } catch (e) { return def; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
@@ -496,9 +545,10 @@ const store = {
 };
 function tecnica() { const t = store.get('oxl.tecnica', 'abts'); return TEC[t] ? t : 'abts'; }
 function setTecnica(t) { if (TEC[t]) store.set('oxl.tecnica', t); }
+function aplicarColor(t = tecnica()) { const c = TEC[t].color, st = document.body.style; st.setProperty('--acc', c[0]); st.setProperty('--acc2', c[1]); st.setProperty('--acc-bg', c[2]); st.setProperty('--acc-ink', c[3]); document.body.dataset.tec = t; }
 const clave = (nombre, t = tecnica()) => pre(t) + nombre;
 function protocolo(t = tecnica()) {
-  const base = t === 'frap' ? PROTOCOLO_FRAP : PROTOCOLO_BASE;
+  const base = { abts: PROTOCOLO_BASE, frap: PROTOCOLO_FRAP, dpph: PROTOCOLO_DPPH, folin: PROTOCOLO_FOLIN, bradford: PROTOCOLO_BRADFORD }[t] || PROTOCOLO_BASE;
   const p = store.get(clave('protocolo', t), null);
   const out = JSON.parse(JSON.stringify(base));
   if (p && typeof p === 'object') {
@@ -573,7 +623,7 @@ function reactivoFRAP(p, V_mL) { const [a, b, c] = p.proporcion, t = a + b + c; 
 // HCl concentrado (37 %, 12.1 M) para preparar V mL de HCl 40 mM
 const hclConcentrado_uL = (mM, V_mL) => mM / 12100 * V_mL * 1000;
 // Factor del pozo: la muestra se diluye vMuestra en (vRad+vMuestra)
-const factorPozo = p => p.tec === 'frap' ? 1 : (p.vRad + p.vMuestra) / p.vMuestra;
+const factorPozo = p => TEC[p.tec || 'abts'].enPozo ? (p.vRad + p.vMuestra) / p.vMuestra : 1;
 
 /* ---------------------------------------------------------------- ensayo
    %I = (A_control − A_corregida) / A_control × 100
@@ -588,7 +638,7 @@ function inhibicion(aControl, aMuestra, aBlancoColor) {
    ABTS: % inhibición contra el control A0.
    FRAP: ΔA = A_muestra − A_blanco_de_reactivo (S0: reactivo + agua) − A_blanco_de_color. */
 function senal(p, aRef, a, aBlancoColor) {
-  if (p.tec === 'frap') { if (!ok(a) || !ok(aRef)) return NaN; return a - aRef - (ok(aBlancoColor) ? aBlancoColor : 0); }
+  if (TEC[p.tec || 'abts'].senal === 'incremento') { if (!ok(a) || !ok(aRef)) return NaN; return a - aRef - (ok(aBlancoColor) ? aBlancoColor : 0); }
   return inhibicion(aRef, a, aBlancoColor);
 }
 
@@ -619,7 +669,7 @@ function regresion(xs, ys) {
    C muestra (µmol TE/L) = [Trolox]pozo × factor del pozo × dilución previa */
 function evaluarMuestra(o) {
   const { p, curva, aControl, lecturas, aBlancoColor, predil } = o;
-  const T = TEC[p.tec || 'abts'], frap = p.tec === 'frap';
+  const T = TEC[p.tec || 'abts'], frap = T.senal === 'incremento';
   const A = (lecturas || []).map(num).filter(ok);
   const r = { n: A.length, aMedia: media(A), cvA: cv(A), alertas: [] };
   if (!A.length) { r.vacia = true; return r; }
@@ -639,10 +689,10 @@ function evaluarMuestra(o) {
     if (r.inh > curva.ymax) { r.alertas.push(['err', `Señal (${fs(r.inh)}) por encima del estándar más alto: diluye más la muestra`]); r.fuera = 'alto'; }
     else if (r.inh < curva.ymin) { r.alertas.push(['err', `Señal (${fs(r.inh)}) por debajo del estándar más bajo con señal: usa menos dilución`]); r.fuera = 'bajo'; }
   }
-  if (!frap && !r.fuera && (r.inh < p.inh_min || r.inh > p.inh_max)) r.alertas.push(['warn', `Inhibición fuera de la ventana recomendada (${p.inh_min}–${p.inh_max} %)`]);
+  if (!frap && ok(p.inh_min) && !r.fuera && (r.inh < p.inh_min || r.inh > p.inh_max)) r.alertas.push(['warn', `Inhibición fuera de la ventana recomendada (${p.inh_min}–${p.inh_max} %)`]);
   if (ok(curva.LOQ) && ok(r.tPozo) && r.tPozo < curva.LOQ && !r.fuera) { r.alertas.push(['warn', 'Por debajo del límite de cuantificación de la curva']); r.bajoLOQ = true; }
   if (ok(r.uM) && r.uM < 0) { r.alertas.push(['err', 'Resultado negativo: revisa blancos o curva']); r.negativo = true; }
-  if (!frap && Math.abs(aControl - p.A_objetivo) > p.A_tol) r.alertas.push(['warn', `Control A${p.lambda} = ${f(aControl, 3)} fuera de ${f(p.A_objetivo, 2)} ± ${f(p.A_tol, 2)}`]);
+  if (!frap && ok(p.A_objetivo) && Math.abs(aControl - p.A_objetivo) > p.A_tol) r.alertas.push(['warn', `Control A${p.lambda} = ${f(aControl, 3)} fuera de ${f(p.A_objetivo, 2)} ± ${f(p.A_tol, 2)}`]);
   return r;
 }
 
@@ -791,7 +841,7 @@ function requierePro(nombre) {
   m.innerHTML = `<section class="muro"><div class="muro-txt"><svg class="muro-placa" viewBox="0 0 120 80" aria-hidden="true">${Array.from({ length: 24 }, (_, i) => `<circle cx="${12 + (i % 6) * 19}" cy="${12 + Math.floor(i / 6) * 19}" r="7"/>`).join('')}</svg>
     <h1>${esc(nombre)} es parte de OxidoLab Pro</h1>
     <p class="sub">La calculadora de preparación es gratis. Pro agrega todo lo que pasa después de leer la placa:</p>
-    <ul class="incluye"><li>Protocolos completos de ABTS y FRAP</li><li>Curva de calibración con R², residuales, LOD y LOQ</li><li>Análisis de fluidos biológicos y extractos</li><li>Clasificación automática: válidas, a repetir, rechazadas y fuera de tu rango</li><li>Reporte con figuras para tu tesis o artículo, en PDF, PNG o SVG</li><li>Historial y control de calidad entre corridas</li></ul>
+    <ul class="incluye"><li>Protocolos completos de ABTS, FRAP, DPPH, fenoles totales y proteínas</li><li>Curva de calibración con R², residuales, LOD y LOQ</li><li>Análisis de fluidos biológicos y extractos</li><li>Clasificación automática: válidas, a repetir, rechazadas y fuera de tu rango</li><li>Reporte con figuras para tu tesis o artículo, en PDF, PNG o SVG</li><li>Historial y control de calidad entre corridas</li></ul>
     <a href="calculadora_ABTS_kawaii.html">Usar la calculadora gratis</a></div>${bloqueCompra()}</section>`;
   conectarCompra();
   return false;
@@ -829,6 +879,10 @@ const REFS = [
   { k: 'erel2004', t: 'Erel O. A novel automated direct measurement method for total antioxidant capacity using a new generation, more stable ABTS radical cation. Clin Biochem. 2004;37(4):277-85.', doi: '10.1016/j.clinbiochem.2003.11.015' },
   { k: 'ilyasov2020', t: 'Ilyasov IR, Beloborodov VL, Selivanova IA, Terekhov RP. ABTS/PP decolorization assay of antioxidant capacity reaction pathways. Int J Mol Sci. 2020;21(3):1131.', doi: '10.3390/ijms21031131' },
   { k: 'benzie1996', t: 'Benzie IFF, Strain JJ. The ferric reducing ability of plasma (FRAP) as a measure of "antioxidant power": the FRAP assay. Anal Biochem. 1996;239(1):70-6.', doi: '10.1006/abio.1996.0292' },
+  { k: 'brand1995', t: 'Brand-Williams W, Cuvelier ME, Berset C. Use of a free radical method to evaluate antioxidant activity. LWT Food Sci Technol. 1995;28(1):25-30.', doi: '10.1016/S0023-6438(95)80008-5' },
+  { k: 'singleton1965', t: 'Singleton VL, Rossi JA. Colorimetry of total phenolics with phosphomolybdic-phosphotungstic acid reagents. Am J Enol Vitic. 1965;16(3):144-58.', doi: '' },
+  { k: 'ainsworth2007', t: 'Ainsworth EA, Gillespie KM. Estimation of total phenolic content and other oxidation substrates in plant tissues using Folin-Ciocalteu reagent. Nat Protoc. 2007;2(4):875-7.', doi: '10.1038/nprot.2007.102' },
+  { k: 'bradford1976', t: 'Bradford MM. A rapid and sensitive method for the quantitation of microgram quantities of protein utilizing the principle of protein-dye binding. Anal Biochem. 1976;72:248-54.', doi: '10.1016/0003-2697(76)90527-3' },
   { k: 'ich', t: 'ICH Q2(R1). Validation of analytical procedures: text and methodology. 2005.', doi: '' }
 ];
 
@@ -895,13 +949,222 @@ function aviso(msg, tipo = 'ok') {
 }
 function fechaCorta(iso) { try { return new Date(iso).toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return iso; } }
 
-W.OXL = { acc, PM, TEC, PROTOCOLO_FRAP, tecnica, setTecnica, clave, senal, clasificar, ESTADO, RANGO, reactivoFRAP, hclConcentrado_uL, esPro, activarPro, volverGratis, requierePro, licencia, verificarClave, fechaClave, equipo, huellaEquipo, crearRespaldo, restaurarRespaldo, diasDesdeRespaldo, CONFIG, linkWhatsApp, bloqueCompra, conectarCompra, EPS_734, AREA_POZO, PROTOCOLO_BASE, protocolo, guardarProtocolo, restaurarProtocolo,
+W.OXL = { aplicarColor, acc, PM, TEC, ORDEN_TEC, PROTOCOLO_FRAP, tecnica, setTecnica, clave, senal, clasificar, ESTADO, RANGO, reactivoFRAP, hclConcentrado_uL, esPro, activarPro, volverGratis, requierePro, licencia, verificarClave, fechaClave, equipo, huellaEquipo, crearRespaldo, restaurarRespaldo, diasDesdeRespaldo, CONFIG, linkWhatsApp, bloqueCompra, conectarCompra, EPS_734, AREA_POZO, PROTOCOLO_BASE, protocolo, guardarProtocolo, restaurarProtocolo,
   curvaActual, guardarCurva, sesiones, agregarSesion, borrarSesion, store,
   num, ok, media, de, cv, f, fsig, masa_mg, conc_mM, vol_mL, persulfatoAgregar_uL, radicalStock_uM, pasoOptico_cm,
   dilucionInicial, dilucionAjustada, trabajoNecesario_mL, troloxIntermedio, tablaEstandares, factorPozo, inhibicion, regresion,
   evaluarMuestra, porMasa, UNIDADES, convertir, REFS, grafica, esc, descargar, csv, aviso, fechaCorta };
 })(window);
 </script>
-<script>(function(){const t=OXL.tecnica();document.body.dataset.tec=t;document.querySelectorAll('#tecSel button.prox').forEach(b=>{b.onclick=()=>OXL.aviso(b.dataset.prox+' está en desarrollo y llegará pronto a OxidoLab.');});document.querySelectorAll('#tecSel button[data-t]').forEach(b=>{b.classList.toggle('act',b.dataset.t===t);b.setAttribute('aria-pressed',b.dataset.t===t);b.onclick=()=>{if(b.dataset.t!==t){OXL.setTecnica(b.dataset.t);location.reload();}};});
-const m=document.querySelector('.marca small');if(m){const l=OXL.licencia();m.textContent=OXL.esPro()?('Pro'+(l.nombre?' · '+l.nombre:'')):'Versión gratis';}})();</script>
+<script>(function(){const t=OXL.tecnica();OXL.aplicarColor(t);document.getElementById('tecNombre').textContent=OXL.TEC[t].corto;
+document.querySelectorAll('#tecMenu button[data-t]').forEach(b=>{b.classList.toggle('act',b.dataset.t===t);b.onclick=()=>{if(b.dataset.t!==t){OXL.setTecnica(b.dataset.t);location.reload();}else document.getElementById('tecMenu').open=false;};});
+document.addEventListener('click',e=>{const m=document.getElementById('tecMenu');if(m.open&&!m.contains(e.target))m.open=false;});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('tecMenu').open=false;});
+const m=document.querySelector('.marca small');if(m){const l=OXL.licencia();m.textContent=OXL.esPro()?('Pro'+(l.nombre?' · '+l.nombre:'')):'Versión gratis';}})();</script><script>/* OxidoLab · contenido de las técnicas DPPH, Folin-Ciocalteu y Bradford
+   (ABTS y FRAP tienen sus páginas propias). Cada técnica define reactivos, pasos, fórmulas,
+   criterios, limitaciones, campos configurables y la redacción de métodos. */
+(function (W) {
+'use strict';
+const O = W.OXL;
+const v = (x, u = '') => `<span class="v">${x}${u ? ' ' + u : ''}</span>`;
+const mg = (c, vol, pm) => O.f(O.masa_mg(c, vol, pm), 2);
+
+const SPEC = {
+  dpph: {
+    fund: 'El DPPH• es un radical estable de color violeta que absorbe a 517 nm. Los antioxidantes le ceden un hidrógeno o un electrón y la solución pasa a amarillo; la caída de absorbancia se compara contra una curva de Trolox (Brand-Williams et al., 1995).',
+    campos: [['vRad', 'DPPH• por pozo', 'µL'], ['vMuestra', 'Muestra/estándar por pozo', 'µL'], ['tLectura', 'Tiempo de lectura', 'min'], ['lambda', 'Longitud de onda', 'nm'], ['dpph_stock_mM', 'DPPH• stock', 'mM'], ['dpph_stock_mL', 'Volumen del stock', 'mL'], ['dpph_mM', 'DPPH• de trabajo', 'mM'], ['trolox_mM', 'Trolox stock', 'mM'], ['trolox_mL', 'Volumen de Trolox', 'mL'], ['vEstandar_uL', 'Volumen de cada estándar', 'µL'], ['replicas', 'Réplicas', 'n'], ['r2_min', 'R² mínimo', ''], ['cv_max', 'CV máximo', '%']],
+    resumen: p => [['Volumen por pozo', `${p.vRad} µL DPPH• + ${p.vMuestra} µL muestra`], ['Lectura', `${p.lambda} nm · ${p.tLectura} min · oscuridad`], ['DPPH• en el pozo', `${O.f(p.dpph_mM * 1000 * p.vRad / (p.vRad + p.vMuestra), 0)} µM`], ['Curva de Trolox', `0 – ${Math.max(...p.estandares)} µM`]],
+    reactivos: (p, pozos, exc) => {
+      const V = pozos * p.vRad / 1000 * (1 + exc), dil = p.dpph_stock_mM / p.dpph_mM;
+      return [
+        ['DPPH• stock', `${p.dpph_stock_mM} mM`, `${mg(p.dpph_stock_mM, p.dpph_stock_mL, O.PM.dpph)} mg`, `de DPPH (PM ${O.PM.dpph}) en ${p.dpph_stock_mL} mL de ${p.solvente}. Disuelve en frasco ámbar o envuelto en aluminio; el DPPH• se degrada con la luz. Prepáralo el día del ensayo.`, V / dil > p.dpph_stock_mL ? 'Prepara más stock: no alcanza' : ''],
+        ['DPPH• de trabajo', `${p.dpph_mM} mM`, `${O.f(V / dil * 1000, 0)} + ${O.f((V - V / dil) * 1000, 0)} µL`, `de stock + µL de ${p.solvente} (dilución 1:${O.f(dil, 0)}, ${O.f(V, 1)} mL en total)`],
+        ['Trolox stock', `${p.trolox_mM} mM`, `${mg(p.trolox_mM, p.trolox_mL, O.PM.trolox)} mg`, `de Trolox (PM ${O.PM.trolox}) en ${p.trolox_mL} mL de ${p.solvente}`]];
+    },
+    stock_uM: p => p.trolox_mM * 1000, stockNombre: 'Trolox stock', solventeEst: p => p.solvente,
+    pasos: p => [
+      [`<b>DPPH• stock ${p.dpph_stock_mM} mM</b>: ${v(mg(p.dpph_stock_mM, p.dpph_stock_mL, O.PM.dpph), 'mg')} en ${v(p.dpph_stock_mL, 'mL')} de ${p.solvente}, protegido de la luz.`, 0],
+      [`<b>DPPH• de trabajo ${p.dpph_mM} mM</b>: diluye el stock 1:${O.f(p.dpph_stock_mM / p.dpph_mM, 0)} en ${p.solvente}. Úsalo el mismo día.`, 1],
+      [`<b>Trolox ${p.trolox_mM} mM</b>: ${v(mg(p.trolox_mM, p.trolox_mL, O.PM.trolox), 'mg')} en ${p.trolox_mL} mL de ${p.solvente}. Estándares de 0 a ${Math.max(...p.estandares)} µM en ${p.solvente}.`, 0],
+      ['<b>Muestras</b>: extractos en metanol o etanol, diluidos para que la inhibición quede dentro de la curva. Si tienen color, prepara un blanco de color (muestra + metanol, sin DPPH•).', 0],
+      [`<b>Carga la placa</b>: ${v(p.vMuestra, 'µL')} de estándar, muestra o ${p.solvente} (control, A₀) por pozo, por triplicado.`, 0],
+      [`<b>Inicia la reacción</b>: agrega ${v(p.vRad, 'µL')} de DPPH• de trabajo con multicanal.`, 1],
+      [`<b>Incuba</b> ${v(p.tLectura, 'min')} en oscuridad a temperatura ambiente y <b>lee</b> a ${v(p.lambda, 'nm')}. El mismo tiempo para estándares y muestras.`, 1],
+      ['<b>Calcula</b> en Curva y luego en Extractos (o Fluidos biológicos).', 0]],
+    formulas: p => `% inhibición = (A_control − A_corregida) / A_control × 100
+A_corregida = A_muestra − A_blanco de color (si se midió)
+
+Curva: % inhibición = m · [Trolox del estándar, µM] + b
+Estándar y muestra usan el mismo volumen (${p.vMuestra} µL), así que:
+Capacidad DPPH (µmol TE/L) = (% inhibición − b) / m × dilución previa
+
+Extractos: µmol TE/g = µmol TE/L × V de extracción (mL) / 1000 / masa (g)
+           mg TE/g = µmol TE/g × 250.29 / 1000
+
+LOD = 3.3 · s(y/x) / m   ·   LOQ = 10 · s(y/x) / m   (ICH Q2)`,
+    criterios: p => [`Curva: R² ≥ ${p.r2_min}, al menos 5 niveles, sin residuales estandarizados > 2.`, `Réplicas: CV ≤ ${p.cv_max} %.`, `Muestras dentro de la curva, idealmente entre ${p.inh_min} y ${p.inh_max} % de inhibición.`, 'El control (DPPH• + metanol) debe mantenerse estable entre corridas; si baja, el radical se degradó.'],
+    limites: ['El DPPH• solo es soluble en solventes orgánicos: subestima antioxidantes muy hidrofílicos o proteínas que precipitan en metanol.', 'La reacción no llega al equilibrio igual con todos los compuestos: algunos reaccionan rápido y otros siguen reaccionando después de 30 min. Usa siempre el mismo tiempo.', 'Los pigmentos que absorben cerca de 517 nm (antocianinas, carotenoides) interfieren: mide el blanco de color.', 'No es intercambiable con ABTS, FRAP u otros métodos; compara solo resultados del mismo protocolo.'],
+    refs: ['brand1995', 'prior2005', 'ich'],
+    metodo: (p, es, eq, curva, bio, mat) => es ? [
+      `La actividad captadora del radical DPPH• se determinó según Brand-Williams et al. (1995), adaptado a microplaca de 96 pozos. Se preparó una solución de DPPH• ${p.dpph_mM} mM en ${p.solvente} a partir de un stock de ${p.dpph_stock_mM} mM, protegida de la luz.`,
+      `En cada pozo se colocaron ${p.vMuestra} µL de ${mat[0]}, estándar de Trolox o ${p.solvente} (control) y ${p.vRad} µL de DPPH•; tras ${p.tLectura} min en oscuridad a temperatura ambiente se leyó la absorbancia a ${p.lambda} nm en un ${eq}, por ${p.replicas === 3 ? 'triplicado' : p.replicas + ' réplicas'}.`,
+      `El porcentaje de inhibición se calculó como (A₀ − A)/A₀ × 100 y se cuantificó con una curva de Trolox (0–${Math.max(...p.estandares)} µM) ajustada por mínimos cuadrados.${curva} Los resultados se expresan en ${bio ? 'µmol de equivalentes de Trolox por litro' : 'µmol de equivalentes de Trolox por gramo de muestra (µmol TE/g)'}.`]
+      : [
+      `DPPH• radical scavenging activity was determined according to Brand-Williams et al. (1995), adapted to 96-well microplates. A ${p.dpph_mM} mM DPPH• solution in methanol was prepared from a ${p.dpph_stock_mM} mM stock and protected from light.`,
+      `Each well received ${p.vMuestra} µL of ${mat[1]}, Trolox standard or methanol (control) and ${p.vRad} µL of DPPH•; after ${p.tLectura} min in the dark at room temperature, absorbance was read at ${p.lambda} nm on a ${eq}, in ${p.replicas === 3 ? 'triplicate' : p.replicas + ' replicates'}.`,
+      `Percent inhibition was calculated as (A₀ − A)/A₀ × 100 and quantified against a Trolox calibration curve (0–${Math.max(...p.estandares)} µM) fitted by least squares.${curva} Results are expressed as ${bio ? 'µmol Trolox equivalents per litre' : 'µmol Trolox equivalents per gram of sample (µmol TE/g)'}.`]
+  },
+
+  folin: {
+    fund: 'En medio alcalino, los compuestos fenólicos transfieren electrones a los complejos de ácido fosfomolíbdico y fosfotúngstico del reactivo de Folin-Ciocalteu, que forman un color azul medido a 765 nm. Se cuantifica contra ácido gálico (Singleton y Rossi, 1965; Ainsworth y Gillespie, 2007).',
+    campos: [['vMuestra', 'Muestra/estándar por pozo', 'µL'], ['v_fc', 'Folin-Ciocalteu 10 % por pozo', 'µL'], ['v_carb', 'Na₂CO₃ por pozo', 'µL'], ['tLectura', 'Tiempo de incubación', 'min'], ['lambda', 'Longitud de onda', 'nm'], ['fc_pct', 'Dilución del reactivo F-C', '% v/v'], ['carb_mM', 'Na₂CO₃', 'mM'], ['carb_mL', 'Volumen de Na₂CO₃', 'mL'], ['galico_ugmL', 'Ácido gálico stock', 'µg/mL'], ['galico_mL', 'Volumen de ácido gálico', 'mL'], ['vEstandar_uL', 'Volumen de cada estándar', 'µL'], ['replicas', 'Réplicas', 'n'], ['r2_min', 'R² mínimo', ''], ['cv_max', 'CV máximo', '%']],
+    resumen: p => [['Volumen por pozo', `${p.vMuestra} µL muestra + ${p.v_fc} µL F-C + ${p.v_carb} µL Na₂CO₃`], ['Lectura', `${p.lambda} nm · ${p.tLectura / 60 >= 1 ? O.f(p.tLectura / 60, 0) + ' h' : p.tLectura + ' min'} · oscuridad`], ['Proporción', 'muestra : F-C : Na₂CO₃ = 1 : 2 : 8'], ['Curva de ácido gálico', `0 – ${Math.max(...p.estandares)} µg/mL`]],
+    reactivos: (p, pozos, exc) => {
+      const Vfc = pozos * p.v_fc / 1000 * (1 + exc), Vc = pozos * p.v_carb / 1000 * (1 + exc);
+      return [
+        ['Folin-Ciocalteu', `${p.fc_pct} % v/v`, `${O.f(Vfc * p.fc_pct / 100 * 1000, 0)} + ${O.f(Vfc * (1 - p.fc_pct / 100) * 1000, 0)} µL`, `de reactivo comercial (2 N) + µL de agua desionizada (${O.f(Vfc, 2)} mL). Prepáralo el día del ensayo.`],
+        ['Carbonato de sodio', `${p.carb_mM} mM`, `${O.f(O.masa_mg(p.carb_mM, p.carb_mL, O.PM.carbonato) / 1000, 2)} g`, `de Na₂CO₃ anhidro (PM ${O.PM.carbonato}) en ${p.carb_mL} mL de agua. Necesitas ${O.f(Vc, 1)} mL.`, Vc > p.carb_mL ? 'Prepara más carbonato: no alcanza' : ''],
+        ['Ácido gálico stock', `${p.galico_ugmL} µg/mL`, `${O.f(p.galico_ugmL * p.galico_mL / 1000, 2)} mg`, `de ácido gálico anhidro (o ${O.f(p.galico_ugmL * p.galico_mL / 1000 * O.PM.galicoH2O / O.PM.galico, 2)} mg del monohidratado) en ${p.galico_mL} mL de agua; disuélvelo primero en 1 mL de etanol.`]];
+    },
+    stock_uM: p => p.galico_ugmL, stockNombre: 'Ácido gálico stock', solventeEst: () => 'agua',
+    pasos: p => [
+      [`<b>Folin-Ciocalteu ${p.fc_pct} %</b>: 1 volumen de reactivo comercial + ${O.f(100 / p.fc_pct - 1, 0)} de agua desionizada, el día del ensayo.`, 0],
+      [`<b>Na₂CO₃ ${p.carb_mM} mM</b>: ${v(O.f(O.masa_mg(p.carb_mM, p.carb_mL, O.PM.carbonato) / 1000, 2), 'g')} de carbonato anhidro en ${p.carb_mL} mL de agua.`, 0],
+      [`<b>Ácido gálico ${p.galico_ugmL} µg/mL</b>: ${v(O.f(p.galico_ugmL * p.galico_mL / 1000, 2), 'mg')} (anhidro) en ${p.galico_mL} mL. Estándares de 0 a ${Math.max(...p.estandares)} µg/mL en agua.`, 0],
+      ['<b>Muestras</b>: extractos diluidos para quedar dentro de la curva. Para muestras con color, prepara un blanco (muestra + agua en lugar de F-C).', 0],
+      [`<b>Carga la placa</b>: ${v(p.vMuestra, 'µL')} de estándar, muestra o agua (blanco, S0), por triplicado.`, 0],
+      [`<b>Agrega</b> ${v(p.v_fc, 'µL')} de Folin-Ciocalteu ${p.fc_pct} % y mezcla.`, 1],
+      [`<b>Agrega</b> ${v(p.v_carb, 'µL')} de Na₂CO₃ ${p.carb_mM} mM y mezcla.`, 1],
+      [`<b>Incuba</b> ${v(p.tLectura / 60 >= 1 ? O.f(p.tLectura / 60, 0) + ' h' : p.tLectura + ' min')} a temperatura ambiente en oscuridad y <b>lee</b> a ${v(p.lambda, 'nm')}.`, 1],
+      ['<b>Calcula</b> en Curva y luego en Extractos.', 0]],
+    formulas: p => `ΔA = A_muestra − A_blanco (S0: agua + reactivos) − A_blanco de color (si se midió)
+
+Curva: ΔA = m · [ácido gálico del estándar, µg/mL] + b
+Fenoles (µg GAE/mL) = (ΔA − b) / m × dilución previa
+
+Extractos: mg GAE/g = µg GAE/mL × V de extracción (mL) / 1000 / masa (g)
+           mg GAE/100 g = mg GAE/g × 100
+
+LOD = 3.3 · s(y/x) / m   ·   LOQ = 10 · s(y/x) / m   (ICH Q2)`,
+    criterios: p => [`Curva: R² ≥ ${p.r2_min}, al menos 5 niveles, sin residuales estandarizados > 2.`, `Réplicas: CV ≤ ${p.cv_max} %.`, 'Muestras dentro de la curva; si no, repetir con otra dilución.', 'Leer estándares y muestras con el mismo tiempo de incubación.'],
+    limites: ['La reacción no es específica para fenoles: ácido ascórbico, azúcares reductores, algunos aminoácidos y proteínas también reducen el reactivo y aumentan el resultado.', 'El resultado se expresa en equivalentes de ácido gálico: es una estimación del contenido fenólico total, no una suma de compuestos identificados.', 'El color depende del tiempo y la temperatura: mantén las mismas condiciones en todas las corridas.', 'Compara solo con resultados obtenidos con el mismo protocolo y el mismo estándar.'],
+    refs: ['singleton1965', 'ainsworth2007', 'ich'],
+    metodo: (p, es, eq, curva, bio, mat) => es ? [
+      `El contenido de fenoles totales se determinó con el reactivo de Folin-Ciocalteu (Singleton y Rossi, 1965), en microplaca con la proporción descrita por Ainsworth y Gillespie (2007).`,
+      `En cada pozo se mezclaron ${p.vMuestra} µL de ${mat[0]}, estándar o agua (blanco), ${p.v_fc} µL de reactivo de Folin-Ciocalteu al ${p.fc_pct} % (v/v) y ${p.v_carb} µL de Na₂CO₃ ${p.carb_mM} mM; tras ${p.tLectura / 60 >= 1 ? O.f(p.tLectura / 60, 0) + ' h' : p.tLectura + ' min'} a temperatura ambiente en oscuridad se leyó la absorbancia a ${p.lambda} nm en un ${eq}, por ${p.replicas === 3 ? 'triplicado' : p.replicas + ' réplicas'}.`,
+      `La cuantificación se hizo con una curva de ácido gálico (0–${Math.max(...p.estandares)} µg/mL) ajustada por mínimos cuadrados.${curva} Los resultados se expresan en ${bio ? 'µg de equivalentes de ácido gálico por mL' : 'mg de equivalentes de ácido gálico por gramo de muestra (mg GAE/g)'}.`]
+      : [
+      `Total phenolic content was determined with Folin-Ciocalteu reagent (Singleton and Rossi, 1965) in microplates, using the proportions described by Ainsworth and Gillespie (2007).`,
+      `Each well received ${p.vMuestra} µL of ${mat[1]}, standard or water (blank), ${p.v_fc} µL of ${p.fc_pct}% (v/v) Folin-Ciocalteu reagent and ${p.v_carb} µL of ${p.carb_mM} mM Na₂CO₃; after ${p.tLectura / 60 >= 1 ? O.f(p.tLectura / 60, 0) + ' h' : p.tLectura + ' min'} at room temperature in the dark, absorbance was read at ${p.lambda} nm on a ${eq}, in ${p.replicas === 3 ? 'triplicate' : p.replicas + ' replicates'}.`,
+      `Quantification used a gallic acid calibration curve (0–${Math.max(...p.estandares)} µg/mL) fitted by least squares.${curva} Results are expressed as ${bio ? 'µg gallic acid equivalents per mL' : 'mg gallic acid equivalents per gram of sample (mg GAE/g)'}.`]
+  },
+
+  bradford: {
+    fund: 'En medio ácido, el colorante azul de Coomassie G-250 se une a las proteínas y pasa de su forma catiónica (rojiza, 470 nm) a su forma aniónica azul, con máximo a 595 nm. El aumento de absorbancia se compara contra una curva de albúmina sérica bovina (BSA) (Bradford, 1976).',
+    campos: [['vRad', 'Reactivo de Bradford por pozo', 'µL'], ['vMuestra', 'Muestra/estándar por pozo', 'µL'], ['tLectura', 'Tiempo de lectura', 'min'], ['lambda', 'Longitud de onda', 'nm'], ['bsa_ugmL', 'BSA stock', 'µg/mL'], ['bsa_mL', 'Volumen de BSA', 'mL'], ['vEstandar_uL', 'Volumen de cada estándar', 'µL'], ['replicas', 'Réplicas', 'n'], ['r2_min', 'R² mínimo', ''], ['cv_max', 'CV máximo', '%']],
+    resumen: p => [['Volumen por pozo', `${p.vMuestra} µL muestra + ${p.vRad} µL reactivo`], ['Lectura', `${p.lambda} nm · ${p.tLectura} min`], ['Curva de BSA', `0 – ${Math.max(...p.estandares)} µg/mL`], ['Suero y plasma', `diluir 1:${p.predil.suero}`]],
+    reactivos: (p, pozos, exc) => {
+      const V = pozos * p.vRad / 1000 * (1 + exc);
+      return [
+        ['Reactivo de Bradford 1x', 'listo para usar', `${O.f(V, 1)} mL`, `comercial (p. ej. Quick Start 1x) o preparado: 100 mg de Coomassie G-250 en 50 mL de etanol al 95 % + 100 mL de ácido fosfórico al 85 %, aforado a 1 L con agua y filtrado. Atemperar antes de usar.`],
+        ['BSA stock', `${p.bsa_ugmL} µg/mL`, `${O.f(p.bsa_ugmL * p.bsa_mL / 1000, 1)} mg`, `de albúmina sérica bovina en ${p.bsa_mL} mL de ${p.amortiguador}.`]];
+    },
+    stock_uM: p => p.bsa_ugmL, stockNombre: 'BSA stock', solventeEst: p => 'amortiguador',
+    pasos: p => [
+      ['<b>Reactivo de Bradford 1x</b>: comercial o preparado (ver Preparación). Atempéralo a temperatura ambiente.', 0],
+      [`<b>BSA ${p.bsa_ugmL} µg/mL</b>: ${v(O.f(p.bsa_ugmL * p.bsa_mL / 1000, 1), 'mg')} en ${p.bsa_mL} mL de ${p.amortiguador}. Estándares de 0 a ${Math.max(...p.estandares)} µg/mL en el mismo amortiguador.`, 0],
+      [`<b>Muestras</b>: en el mismo amortiguador que los estándares. Suero y plasma 1:${p.predil.suero}; homogenados de tejido, la dilución que los deje dentro de la curva.`, 1],
+      [`<b>Carga la placa</b>: ${v(p.vMuestra, 'µL')} de estándar, muestra o amortiguador (blanco, S0), por triplicado.`, 0],
+      [`<b>Agrega</b> ${v(p.vRad, 'µL')} de reactivo de Bradford con multicanal y mezcla 30 s.`, 1],
+      [`<b>Incuba</b> ${v(p.tLectura, 'min')} a temperatura ambiente y <b>lee</b> a ${v(p.lambda, 'nm')}, todos los pozos al mismo tiempo.`, 1],
+      ['<b>Calcula</b> en Curva y luego en Fluidos biológicos o Extractos (homogenados).', 0]],
+    formulas: p => `ΔA = A_muestra − A_blanco (S0: amortiguador + reactivo)
+
+Curva: ΔA = m · [BSA del estándar, µg/mL] + b
+Proteína (µg/mL) = (ΔA − b) / m × dilución previa
+mg/mL = µg/mL / 1000
+
+Tejidos: mg proteína/g = µg/mL × V del homogenado (mL) / 1000 / masa (g)
+
+LOD = 3.3 · s(y/x) / m   ·   LOQ = 10 · s(y/x) / m   (ICH Q2)`,
+    criterios: p => [`Curva: R² ≥ ${p.r2_min} dentro del intervalo lineal (BSA 125–1000 µg/mL en microplaca).`, `Réplicas: CV ≤ ${p.cv_max} %.`, 'Muestras dentro de la curva; si no, repetir con otra dilución. No extrapolar: la respuesta se curva a concentraciones altas.', 'Estándares y muestras en el mismo amortiguador.'],
+    limites: ['La respuesta cambia según la proteína: la BSA da más color que la mayoría de las proteínas, así que el resultado es una estimación en equivalentes de BSA.', 'Los detergentes (como SDS) y soluciones muy alcalinas interfieren con el colorante.', 'La respuesta solo es lineal en un intervalo; fuera de él la curva se aplana.', 'Para expresar otros resultados por mg de proteína, mide la proteína en la misma muestra y dilución.'],
+    refs: ['bradford1976', 'ich'],
+    metodo: (p, es, eq, curva, bio, mat) => es ? [
+      `La concentración de proteína se determinó por el método de Bradford (1976) en microplaca de 96 pozos, con albúmina sérica bovina (BSA) como estándar.`,
+      `En cada pozo se mezclaron ${p.vMuestra} µL de ${mat[0]}${bio ? ` (diluida 1:${p.predil[mat[2]] || 1})` : ''}, estándar o amortiguador (blanco) con ${p.vRad} µL de reactivo de Bradford; tras ${p.tLectura} min a temperatura ambiente se leyó la absorbancia a ${p.lambda} nm en un ${eq}, por ${p.replicas === 3 ? 'triplicado' : p.replicas + ' réplicas'}.`,
+      `La cuantificación se hizo con una curva de BSA (0–${Math.max(...p.estandares)} µg/mL) ajustada por mínimos cuadrados.${curva} Los resultados se expresan en ${bio ? 'mg de proteína por mL' : 'mg de proteína por gramo de muestra'}.`]
+      : [
+      `Protein concentration was determined by the Bradford (1976) method in 96-well microplates, using bovine serum albumin (BSA) as standard.`,
+      `Each well received ${p.vMuestra} µL of ${mat[1]}${bio ? ` (diluted 1:${p.predil[mat[2]] || 1})` : ''}, standard or buffer (blank) and ${p.vRad} µL of Bradford reagent; after ${p.tLectura} min at room temperature, absorbance was read at ${p.lambda} nm on a ${eq}, in ${p.replicas === 3 ? 'triplicate' : p.replicas + ' replicates'}.`,
+      `Quantification used a BSA calibration curve (0–${Math.max(...p.estandares)} µg/mL) fitted by least squares.${curva} Results are expressed as ${bio ? 'mg protein per mL' : 'mg protein per gram of sample'}.`]
+  }
+};
+
+/* ---------- Preparación (calculadora) genérica */
+function prepGenerica(cont) {
+  const p = O.protocolo(), S = SPEC[p.tec], T = O.TEC[p.tec], $ = id => document.getElementById(id);
+  const g = O.store.get(O.clave('preparacion'), {});
+  cont.innerHTML = `
+  <div class="card"><h2><span class="paso">1</span>¿Cuántos pozos vas a usar?</h2>
+    <div class="grid g4">
+      <label class="campo">Muestras <small>sin contar réplicas</small><input type="number" id="gN" value="${g.gN ?? 24}" min="0" step="1"></label>
+      <label class="campo">Réplicas<input type="number" id="gR" value="${g.gR ?? p.replicas}" min="1" step="1"></label>
+      <label class="campo">Exceso de volumen <small>%</small><input type="number" id="gE" value="${g.gE ?? 15}" min="0" step="1"></label>
+    </div><div class="grid g4" id="gPozos" style="margin-top:12px"></div></div>
+  <div class="card"><h2><span class="paso">2</span>Reactivos</h2><div class="grid g3" id="gReac"></div></div>
+  <div class="card"><h2><span class="paso">3</span>Curva de ${O.esc(T.estandar)}</h2><div class="tabla"><table id="gEst"></table></div></div>`;
+  const res = (et, val, un, extra = '') => `<div class="res"><div class="et">${et}</div><div class="val">${val}</div><div class="un">${un}</div>${extra}</div>`;
+  const U = T.masa ? 'µg/mL' : 'µM';
+  function calc() {
+    const st = { gN: $('gN').value, gR: $('gR').value, gE: $('gE').value }; O.store.set(O.clave('preparacion'), st);
+    const N = Math.max(0, Math.round(O.num(st.gN)) || 0), R = Math.max(1, Math.round(O.num(st.gR)) || p.replicas), exc = (O.ok(O.num(st.gE)) ? O.num(st.gE) : 15) / 100;
+    const pozos = (p.estandares.length + N) * R;
+    $('gPozos').innerHTML = res('Pozos', pozos, `${p.estandares.length} estándares (S0 = ${T.senal === 'incremento' ? 'blanco' : 'control A₀'}) + ${N} muestras, ×${R}`, pozos > 96 ? '<div class="alerta warn">Más de una placa</div>' : '');
+    $('gReac').innerHTML = S.reactivos(p, pozos, exc).map(([n, c, val, desc, al]) => res(`${n} · ${c}`, val, desc, al ? `<div class="alerta err">${al}</div>` : '')).join('');
+    const est = O.tablaEstandares(p, S.stock_uM(p));
+    $('gEst').innerHTML = `<tr><th>Estándar</th><th class="n">${O.esc(T.estandar[0].toUpperCase() + T.estandar.slice(1))} (${U})</th><th class="n">Stock (µL)</th><th class="n">${O.esc(S.solventeEst(p))} (µL)</th></tr>` +
+      est.map((e, i) => `<tr><td>${i ? 'S' + i : 'S0 (' + (T.senal === 'incremento' ? 'blanco' : 'control') + ')'}</td><td class="n">${e.c}</td><td class="n">${O.f(e.vStock, 1)}</td><td class="n">${O.f(e.vSolv, 1)}</td></tr>`).join('') +
+      `<tr><td colspan="4" style="font-size:13px;color:var(--ink3)">${p.vEstandar_uL} µL de cada estándar desde el ${S.stockNombre.toLowerCase()}. Se ponen ${p.vMuestra} µL por pozo, igual que la muestra.</td></tr>`;
+  }
+  cont.querySelectorAll('input').forEach(el => el.addEventListener('input', calc));
+  calc();
+}
+
+/* ---------- Protocolo genérico */
+function protocoloGenerico() {
+  const $ = id => document.getElementById(id), t = O.tecnica(), S = SPEC[t], T = O.TEC[t];
+  const TIPOS = { suero: 'Suero', plasma: 'Plasma', saliva: 'Saliva', orina: 'Orina', otro: 'Otro' };
+  function pintar() {
+    const p = O.protocolo(t);
+    $('tit').textContent = `Protocolo ${T.nombre} en microplaca`;
+    $('fund').innerHTML = S.fund;
+    $('resumen').innerHTML = [['Formato', 'Placa de 96 pozos'], ...S.resumen(p), ['Réplicas', `${p.replicas} por muestra/estándar`]].map(([a, b]) => `<div class="res"><div class="et">${a}</div><div style="font-weight:700">${b}</div></div>`).join('');
+    $('pasos').innerHTML = S.pasos(p).map(([x, c]) => `<li class="${c ? 'crit' : ''}">${x}</li>`).join('');
+    let h = '<tr><th></th>' + Array.from({ length: 12 }, (_, i) => `<th class="n">${i + 1}</th>`).join('') + '</tr>';
+    'ABCDEFGH'.split('').forEach((r, ri) => { h += `<tr><th>${r}</th>`; for (let c = 1; c <= 12; c++) h += `<td style="font-size:12px;text-align:center;${c <= 3 ? 'background:var(--acc-bg)' : ''}">${c <= 3 ? (ri < p.estandares.length ? 'S' + ri : 'Ctrl') : 'M' + (ri * 3 + Math.floor((c - 4) / 3) + 1)}</td>`; h += '</tr>'; });
+    $('placa').innerHTML = h;
+    $('placaNota').textContent = `Columnas 1–3: estándares S0–S6 por triplicado (S0 = ${T.senal === 'incremento' ? 'blanco sin muestra' : 'control: solvente + DPPH•'}). Columnas 4–12: hasta 24 muestras por triplicado.`;
+    $('formulas').textContent = S.formulas(p);
+    $('criterios').innerHTML = S.criterios(p).map(x => `<li>${x}</li>`).join('');
+    $('limites').innerHTML = S.limites.map(x => `<li>${x}</li>`).join('');
+    $('config').innerHTML = S.campos.map(([k, n, u]) => `<label class="campo">${n} <small>${u}</small><input type="number" step="any" data-k="${k}" value="${p[k]}"></label>`).join('') +
+      `<label class="campo">Estándares (${T.masa ? 'µg/mL' : 'µM'})<input type="text" data-k="estandares" value="${p.estandares.join(', ')}"></label>`;
+    $('config-predil').innerHTML = Object.keys(TIPOS).map(k => `<label class="campo">${TIPOS[k]} <small>1:x</small><input type="number" step="any" min="1" data-pd="${k}" value="${p.predil[k]}"></label>`).join('');
+  }
+  $('refs').innerHTML = O.REFS.filter(r => S.refs.includes(r.k)).map(r => `<li>${O.esc(r.t)}${r.doi ? ` doi:${r.doi}` : ''}</li>`).join('');
+  $('guardar').onclick = () => {
+    const p = O.protocolo(t);
+    document.querySelectorAll('#config [data-k]').forEach(el => { const k = el.dataset.k; if (k === 'estandares') { const a = el.value.split(/[,;\s]+/).map(O.num).filter(O.ok).sort((x, y) => x - y); if (a.length >= 3) p[k] = a; } else { const x = O.num(el.value); if (O.ok(x)) p[k] = x; } });
+    document.querySelectorAll('#config-predil [data-pd]').forEach(el => { const x = O.num(el.value); if (O.ok(x) && x >= 1) p.predil[el.dataset.pd] = x; });
+    if (t === 'folin') p.vRad = p.v_fc + p.v_carb;
+    O.guardarProtocolo(p, t); pintar(); O.aviso('Protocolo guardado');
+  };
+  $('restaurar').onclick = () => { if (confirm(`¿Restaurar el protocolo ${T.corto} estándar?`)) { O.restaurarProtocolo(t); pintar(); O.aviso('Protocolo restaurado'); } };
+  pintar();
+}
+
+W.OXT = { SPEC, prepGenerica, protocoloGenerico, esGenerica: t => !!SPEC[t] };
+})(window);
+</script>
 </body></html>

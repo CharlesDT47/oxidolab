@@ -20,7 +20,6 @@
   --ok:#1E7B3A;--ok-bg:#E6F4EA;--warn:#995500;--warn-bg:#FFF2DC;--err:#B42318;--err-bg:#FCEBE9;
   --r:10px;--sans:'Atkinson Next',"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--mono:var(--sans);
 }
-body[data-tec=frap]{--acc:#2340A8;--acc2:#3F5FD4;--acc-bg:#E7ECFB;--acc-ink:#182D78}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
@@ -33,19 +32,19 @@ header.top .in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:
 .marca{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:800;font-size:18px;letter-spacing:-.2px}
 .marca svg{width:34px;height:26px}
 .marca small{display:block;font-weight:400;font-size:12px;color:var(--ink3);letter-spacing:0}
-header.top .tec-sel{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;background:var(--paper)}
-header.top .tec-sel button{background:transparent;border:0;color:var(--ink2);padding:5px 14px 5px 11px;font-size:14px;font-weight:700;border-radius:999px;display:flex;align-items:center;gap:7px}
-header.top .tec-sel button::before{content:"";width:10px;height:10px;border-radius:50%;background:#16A091}
-header.top .tec-sel button[data-t=frap]::before{background:#3F5FD4}
-header.top .tec-sel button.act{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
-header.top .tec-sel button:hover{filter:none;color:var(--ink)}
-header.top .tec-sel button.prox{color:var(--ink3);font-weight:400;padding-left:10px}
-header.top .tec-sel button.prox::before{background:transparent;border:1.5px dashed #9FB2B6;width:8px;height:8px}
-header.top .tec-sel button.prox small{font-size:11px;background:var(--line2);color:var(--ink2);border-radius:99px;padding:1px 7px;font-weight:700}
-.roadmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:18px}
-.roadmap > div{border:1.5px dashed #B5C6C9;border-radius:12px;padding:18px;background:transparent}
-.roadmap h3{margin:0 0 6px;font-size:18px}.roadmap p{margin:0;color:var(--ink2);font-size:15px}
-.roadmap .estado{display:inline-block;font-size:12.5px;font-weight:700;color:var(--ink2);background:var(--line2);border-radius:99px;padding:2px 10px;margin-bottom:10px}
+.tec-menu{position:relative}
+.tec-menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 12px;font-weight:800;font-size:15px;background:var(--paper)}
+.tec-menu summary::-webkit-details-marker{display:none}
+.tec-menu summary .punto{width:11px;height:11px;border-radius:50%;background:var(--acc)}
+.tec-menu summary .flecha{color:var(--ink3);font-size:12px}
+.tec-menu[open] summary{border-color:var(--acc)}
+.tec-lista{position:absolute;top:calc(100% + 6px);left:0;z-index:30;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;min-width:270px;box-shadow:0 10px 30px rgba(20,35,43,.14)}
+.tec-lista button{display:block;width:100%;text-align:left;background:transparent;border:0;color:var(--ink);font-weight:700;padding:8px 10px;border-radius:8px;font-size:15px}
+.tec-lista button small{display:block;font-weight:400;font-size:12.5px;color:var(--ink3)}
+.tec-lista button:hover{background:var(--paper);filter:none}
+.tec-lista button.act{background:var(--acc-bg);color:var(--acc-ink)}
+.tec-lista button.prox{color:var(--ink3);cursor:default}
+.tec-lista button.sep{border-top:1px solid var(--line2);border-radius:0 0 8px 8px;margin-top:4px;padding-top:10px}
 nav.menu{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
 nav.menu a{color:var(--ink2);text-decoration:none;padding:7px 9px;font-size:14.5px;border-bottom:2px solid transparent}
 nav.menu a:hover{color:var(--ink)}
@@ -161,7 +160,7 @@ footer.pie a{color:var(--ink2)}
 .ej-fig{margin:0}.ej-fig svg{width:100%;height:auto;display:block}.ej-fig figcaption{font-size:13.5px;color:var(--ink3);margin-top:8px}
 .ej-tabla td,.ej-tabla th{padding:7px 8px;font-size:14.5px}
 .extras{padding-left:20px;margin:6px 0 0;display:grid;grid-template-columns:1fr 1fr;column-gap:34px}.extras li{margin:6px 0;color:var(--ink2)}.extras b{color:var(--ink)}
-@media (max-width:860px){.ej{grid-template-columns:1fr;gap:16px}.extras{grid-template-columns:1fr}.hero,.muro,.planes{grid-template-columns:1fr}.flujo{grid-template-columns:1fr 1fr}header.top{position:static}header.top .tec-sel{overflow-x:auto;max-width:100%;scrollbar-width:none}header.top .tec-sel button{white-space:nowrap}nav.menu{margin-left:0;flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}nav.menu a{white-space:nowrap}}
+@media (max-width:860px){.ej{grid-template-columns:1fr;gap:16px}.extras{grid-template-columns:1fr}.hero,.muro,.planes{grid-template-columns:1fr}.flujo{grid-template-columns:1fr 1fr}header.top{position:static}nav.menu{margin-left:0;flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}nav.menu a{white-space:nowrap}}
 @media (max-width:520px){h1{font-size:27px}.flujo{grid-template-columns:1fr}.activar{flex-direction:column;align-items:stretch}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{
@@ -171,15 +170,17 @@ footer.pie a{color:var(--ink2)}
 }
 </style></head>
 <body>
-<script>try{var t=JSON.parse(localStorage.getItem('oxl.tecnica'));if(t==='frap')document.body.dataset.tec='frap';}catch(e){}</script>
+<script>try{var t=JSON.parse(localStorage.getItem('oxl.tecnica'))||'abts',C={abts:['#0F7A6F','#16A091','#E2F2EF','#0A5049'],frap:['#2340A8','#3F5FD4','#E7ECFB','#182D78'],dpph:['#7B3F98','#9A5BB8','#F2E9F7','#542869'],folin:['#1B6E8F','#2E8DB3','#E3F1F7','#114A61'],bradford:['#3F51B5','#5C6BC0','#E8EAF8','#2A3780']}[t];if(C){var s=document.body.style;s.setProperty('--acc',C[0]);s.setProperty('--acc2',C[1]);s.setProperty('--acc-bg',C[2]);s.setProperty('--acc-ink',C[3]);document.body.dataset.tec=t;}}catch(e){}</script>
 <header class="top"><div class="in"><a class="marca" href="index.html"><svg viewBox="0 0 34 26" aria-hidden="true"><rect x=".75" y=".75" width="32.5" height="24.5" rx="5" fill="#fff" stroke="#B9CBCD" stroke-width="1.5"/><circle cx="8" cy="8.5" r="3.6" fill="#0F7A6F"/><circle cx="17" cy="8.5" r="3.6" fill="#4FB3A6"/><circle cx="26" cy="8.5" r="3.6" fill="#A9D9D2"/><circle cx="8" cy="17.5" r="3.6" fill="#2340A8"/><circle cx="17" cy="17.5" r="3.6" fill="#7A8FDB"/><circle cx="26" cy="17.5" r="3.6" fill="#E3EAF7"/></svg><span>OxidoLab<small>Capacidad antioxidante</small></span></a>
-<div class="tec-sel" id="tecSel" role="group" aria-label="Técnica"><button data-t="abts">ABTS</button><button data-t="frap">FRAP</button><button class="prox" data-prox="Lipoperoxidación" title="En desarrollo">Lipoperoxidación <small>pronto</small></button><button class="prox" data-prox="ELISA" title="En desarrollo">ELISA <small>pronto</small></button></div>
+<details class="tec-menu" id="tecMenu"><summary aria-label="Cambiar técnica"><span class="punto"></span><span id="tecNombre">ABTS</span><span class="flecha" aria-hidden="true">▾</span></summary>
+<div class="tec-lista" role="menu"><button data-t="abts">ABTS<small>Radical ABTS•+ · 734 nm</small></button><button data-t="frap">FRAP<small>Poder reductor del hierro · 593 nm</small></button><button data-t="dpph">DPPH<small>Radical DPPH• · 517 nm</small></button><button data-t="folin">Fenoles totales<small>Folin-Ciocalteu · 765 nm</small></button><button data-t="bradford">Proteínas<small>Bradford · 595 nm</small></button>
+<button class="prox sep" data-prox="Lipoperoxidación" disabled>Lipoperoxidación<small>En desarrollo</small></button><button class="prox" data-prox="ELISA" disabled>ELISA<small>En desarrollo</small></button></div></details>
 <nav class="menu"><a href="index.html" class=act>Inicio</a><a href="protocolo_ABTS.html">Protocolo</a><a href="calculadora_ABTS_kawaii.html">Preparación</a><a href="graficadora_curva_ABTS.html">Curva</a><a href="analisis_muestras_ABTS.html">Fluidos biológicos</a><a href="analisis_fitoquimica_ABTS.html">Extractos</a><a href="convertidor_unidades.html">Unidades</a><a href="exportar_metodos.html">Métodos</a><a href="reporte.html">Reporte</a><a href="historial_sesiones.html">Historial</a></nav></div></header>
 <main>
 <section class="hero">
   <div>
     <h1>De la placa al resultado, sin hojas de cálculo.</h1>
-    <p class="sub">OxidoLab calcula tus reactivos, la curva de calibración y la capacidad antioxidante de cada muestra por ABTS y FRAP, y te entrega figuras listas para tu tesis o artículo.</p>
+    <p class="sub">OxidoLab calcula tus reactivos, la curva de calibración y el resultado de cada muestra por ABTS, FRAP, DPPH, fenoles totales (Folin-Ciocalteu) y proteínas (Bradford), y te entrega figuras listas para tu tesis o artículo.</p>
     <div class="acciones">
       <a class="btn grande" href="calculadora_ABTS_kawaii.html">Abrir la calculadora gratis</a>
       <a class="btn grande sec" href="#pro">Ver qué incluye Pro</a>
@@ -197,7 +198,7 @@ footer.pie a{color:var(--ink2)}
   <h2>Cómo trabajas con OxidoLab</h2>
   <p class="sub">El mismo orden que sigues en el laboratorio.</p>
   <ol class="flujo">
-    <li><b>Prepara</b><span>Te dice cuánto pesar y pipetear de cada reactivo, los estándares y cómo ajustar el radical o el reactivo FRAP.</span></li>
+    <li><b>Prepara</b><span>Te dice cuánto pesar y pipetear de cada reactivo, los estándares y cómo ajustar el radical o el reactivo de cada técnica.</span></li>
     <li><b>Calibra</b><span>Pegas las absorbancias de los estándares y obtienes la curva con R², residuales, LOD y LOQ.</span></li>
     <li><b>Analiza</b><span>Captura tus muestras: cada una sale como válida, a repetir o rechazada, y frente a tu rango de referencia.</span></li>
     <li><b>Reporta</b><span>Figuras con formato de revista médica y una tabla de resultados, en PDF, PNG o SVG para pegar en Word.</span></li>
@@ -236,7 +237,7 @@ footer.pie a{color:var(--ink2)}
 
   <h3 style="margin-top:28px">Además</h3>
   <ul class="extras">
-    <li><b>Protocolos completos</b> de ABTS (Re et al., 1999) y FRAP (Benzie y Strain, 1996) en microplaca, con volúmenes y tiempos calculados.</li>
+    <li><b>Protocolos completos</b> en microplaca de ABTS (Re et al., 1999), FRAP (Benzie y Strain, 1996), DPPH (Brand-Williams et al., 1995), fenoles totales (Singleton y Rossi, 1965; Ainsworth y Gillespie, 2007) y proteínas (Bradford, 1976), con volúmenes y tiempos calculados.</li>
     <li><b>Fluidos biológicos y extractos</b>: suero, plasma, saliva y orina en mmol/L; extractos y alimentos por gramo o por mL, con blanco de color.</li>
     <li><b>Sección de métodos</b> redactada con tu protocolo y tu curva, en español o inglés, con referencias.</li>
     <li><b>Historial y respaldo</b>: cada lote guardado, gráficas de control entre corridas y copia de seguridad de tus datos.</li>
@@ -252,7 +253,7 @@ footer.pie a{color:var(--ink2)}
     <div class="plan-gratis">
       <h3 style="margin-top:0">Gratis</h3>
       <div class="precio"><span class="monto">$0</span><span class="per">para siempre</span></div>
-      <ul class="incluye"><li>Calculadora de preparación de reactivos de ABTS y FRAP</li><li>Masas, volúmenes, estándares y ajuste del reactivo</li><li>Hoja de preparación para imprimir</li></ul>
+      <ul class="incluye"><li>Calculadora de preparación de reactivos de ABTS, FRAP, DPPH, fenoles totales y proteínas</li><li>Masas, volúmenes, estándares y ajuste del reactivo</li><li>Hoja de preparación para imprimir</li></ul>
       <a class="btn sec" href="calculadora_ABTS_kawaii.html">Usar gratis</a>
     </div>
     <div id="planPro"></div>
@@ -263,7 +264,7 @@ footer.pie a{color:var(--ink2)}
   <h2>En desarrollo</h2>
   <p class="sub">OxidoLab va a crecer a más técnicas del laboratorio. Estas son las que vienen:</p>
   <div class="roadmap">
-    <div><span class="estado">Próximamente</span><h3>Lipoperoxidación</h3><p>Preparación de reactivos, curva de calibración, cálculo por muestra y reporte, con el mismo flujo que ABTS y FRAP.</p></div>
+    <div><span class="estado">Próximamente</span><h3>Lipoperoxidación</h3><p>Preparación de reactivos, curva de calibración, cálculo por muestra y reporte, con el mismo flujo que las demás técnicas.</p></div>
     <div><span class="estado">Próximamente</span><h3>ELISA</h3><p>Curva estándar, cálculo de concentraciones por muestra, control de calidad de la placa y reporte con figuras.</p></div>
     <div><span class="estado">Tu idea</span><h3>¿Qué técnica usas tú?</h3><p>Cuéntanos qué otra técnica te gustaría tener en OxidoLab. <a id="sugerir" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p></div>
   </div>
@@ -280,18 +281,18 @@ footer.pie a{color:var(--ink2)}
     <div><h3>¿Mis datos se suben a internet?</h3><p class="sub">No. Curvas, muestras, historial y tu licencia se guardan solo en tu navegador. Si borras el historial, las cookies o los datos de navegación, se pierden: con Pro descargas tu registro (un archivo JSON) desde Historial y lo restauras en la misma computadora.</p></div>
     <div><h3>¿Puedo usar mi clave en otra computadora?</h3><p class="sub">No. Cada clave queda ligada al código del equipo donde la activas. Si cambias de computadora, escríbenos por WhatsApp con el código del nuevo equipo.</p></div>
     <div><h3>¿Puedo usarlo en el celular?</h3><p class="sub">Sí, funciona en computadora y celular. Para capturar placas completas es más cómodo en computadora.</p></div>
-    <div><h3>¿Qué protocolos usa?</h3><p class="sub">ABTS•+ según Re et al. (1999) y FRAP según Benzie y Strain (1996), adaptados a microplaca de 96 pozos. Puedes ajustar volúmenes y tiempos a tu laboratorio.</p></div>
+    <div><h3>¿Qué protocolos usa?</h3><p class="sub">ABTS•+ según Re et al. (1999), FRAP según Benzie y Strain (1996), DPPH• según Brand-Williams et al. (1995), fenoles totales con Folin-Ciocalteu (Singleton y Rossi, 1965; proporciones de Ainsworth y Gillespie, 2007) y proteínas por Bradford (1976), todos adaptados a microplaca de 96 pozos. Puedes ajustar volúmenes y tiempos a tu laboratorio.</p></div>
     <div><h3>¿Cómo cancelo?</h3><p class="sub">Desde tu cuenta de Mercado Pago, en Suscripciones. Tu acceso sigue activo hasta el último día pagado.</p></div>
   </div>
 </section>
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-  const O = OXL, $ = id => document.getElementById(id), tec = O.tecnica(), FR = tec === 'frap';
+  const O = OXL, $ = id => document.getElementById(id), tec = O.tecnica(), FR = O.TEC[tec].senal === 'incremento';
 
   /* ---------- placa de 96 pozos: estándares en columnas 1–3, muestras en 4–12 */
   const mezcla = (a, b, t) => '#' + [0, 2, 4].map(i => Math.round(parseInt(a.substr(i, 2), 16) * (1 - t) + parseInt(b.substr(i, 2), 16) * t).toString(16).padStart(2, '0')).join('');
-  const LLENO = FR ? '2340A8' : '17867C', VACIO = FR ? 'EEF1FA' : 'EEF6F4';
+  const [LLENO, VACIO] = O.TEC[tec].placa.map(x => x.replace('#', ''));
   const inicio = FR ? 0 : 1;                           // ABTS empieza coloreado y se decolora; FRAP empieza pálido y se vuelve azul
   const semilla = [.62, .35, .81, .47, .28, .70, .55, .40, .76, .33, .58, .66, .44, .85, .52, .31, .73, .49, .38, .64, .57, .79, .42, .60];
   let svg = '<rect class="marco" x="10" y="10" width="500" height="340" rx="22"/>';
@@ -308,8 +309,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
   $('placa').innerHTML = svg;
-  $('piePlaca').textContent = FR ? 'FRAP: los antioxidantes reducen el Fe³⁺-TPTZ a Fe²⁺-TPTZ, que es azul. Columnas 1–3: estándares de Fe²⁺; el resto, tus muestras a los 4 min.'
-    : 'ABTS•+: los antioxidantes decoloran el radical verde azulado. Columnas 1–3: estándares de Trolox; el resto, tus muestras a los 6 min.';
+  $('piePlaca').textContent = {
+    abts: 'ABTS•+: los antioxidantes decoloran el radical verde azulado. Columnas 1–3: estándares de Trolox; el resto, tus muestras a los 6 min.',
+    frap: 'FRAP: los antioxidantes reducen el Fe³⁺-TPTZ a Fe²⁺-TPTZ, que es azul. Columnas 1–3: estándares de Fe²⁺; el resto, tus muestras a los 4 min.',
+    dpph: 'DPPH•: los antioxidantes pasan el radical de violeta a amarillo. Columnas 1–3: estándares de Trolox; el resto, tus muestras a los 30 min.',
+    folin: 'Folin-Ciocalteu: los fenoles reducen el reactivo y se forma un color azul. Columnas 1–3: estándares de ácido gálico; el resto, tus extractos a las 2 h.',
+    bradford: 'Bradford: el azul de Coomassie se une a las proteínas y pasa de café rojizo a azul. Columnas 1–3: estándares de BSA; el resto, tus muestras a los 10 min.' }[tec];
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pozos = $('placa').querySelectorAll('.pozo');
   pozos.forEach(p => { if (quieto) p.setAttribute('fill', p.dataset.fin); else { p.style.transition = `fill 1.6s ease ${0.25 + (+p.dataset.c) * 0.11}s`; } });
@@ -342,13 +347,13 @@ document.addEventListener('DOMContentLoaded', () => {
     ['reporte.html', 'Reporte', 'Figuras y tabla para tu documento, en PDF, PNG o SVG.', 1],
     ['historial_sesiones.html', 'Historial', 'Lotes guardados, control de calidad y respaldo.', 1],
     ['exportar_metodos.html', 'Sección de métodos', 'El párrafo de métodos redactado con tu protocolo.', 1],
-    ['convertidor_unidades.html', 'Unidades', 'Conversión entre equivalentes de Trolox y de Fe²⁺.', 1]];
+    ['convertidor_unidades.html', 'Unidades', 'Conversión entre mmol/L, mg/L y µmol/g de cada equivalente.', 1]];
   $('modulos').innerHTML = M.map(([h, t, d, p]) => `<a href="${h}"><b>${t}</b><span>${d}</span><i>${p ? (pro ? 'Pro' : 'Requiere Pro') : 'Gratis'}</i></a>`).join('');
 });
 </script>
 
 </main>
-<footer class="pie"><span>OxidoLab. ABTS•+ según Re et al. (1999) y FRAP según Benzie y Strain (1996), en microplaca. Herramienta de cálculo para investigación; no es un dispositivo de diagnóstico.</span>
+<footer class="pie"><span>OxidoLab. ABTS, FRAP, DPPH, fenoles totales y proteínas en microplaca, con protocolos publicados. Herramienta de cálculo para investigación; no es un dispositivo de diagnóstico.</span>
 <span>Dudas o soporte: <a href="https://wa.me/525512429096" target="_blank" rel="noopener">WhatsApp 55 1242 9096</a></span></footer>
 <script src="config.js"></script>
 <script>/* ==========================================================================
@@ -361,15 +366,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /* ---------------------------------------------------------------- constantes */
 const PM = { abts: 548.68, persulfato: 270.32, trolox: 250.29,            // g/mol (ABTS = sal diamónica)
-             tptz: 312.33, fecl3: 270.30, feso4: 278.01, acetato: 136.08 }; // FeCl3·6H2O, FeSO4·7H2O, acetato de sodio trihidratado
+             tptz: 312.33, fecl3: 270.30, feso4: 278.01, acetato: 136.08,
+             dpph: 394.32, galico: 170.12, galicoH2O: 188.13, carbonato: 105.99 }; // FeCl3·6H2O, FeSO4·7H2O, acetato de sodio trihidratado
 
 /* ---------------------------------------------------------------- técnicas */
 const TEC = {
   abts: { id: 'abts', nombre: 'ABTS•+', corto: 'ABTS', lambda: 734, eq: 'TE', eqLargo: 'equivalentes de Trolox', estandar: 'Trolox',
-          senal: 'inhibicion', ejeY: '% inhibición', ejeX: 'Trolox en el pozo (µM)', uL: 'µmol TE/L', mL_: 'mmol TE/L', uG: 'µmol TE/g', mgG: 'mg TE/g', pmEq: 250.29 },
+          senal: 'inhibicion', enPozo: true, ejeY: '% inhibición', ejeX: 'Trolox en el pozo (µM)', uL: 'µmol TE/L', mL_: 'mmol TE/L', uG: 'µmol TE/g', mgG: 'mg TE/g', pmEq: 250.29,
+          color: ['#0F7A6F', '#16A091', '#E2F2EF', '#0A5049'], placa: ['17867C', 'EEF6F4'] },
   frap: { id: 'frap', nombre: 'FRAP', corto: 'FRAP', lambda: 593, eq: 'Fe²⁺', eqLargo: 'equivalentes de Fe²⁺', estandar: 'FeSO₄·7H₂O',
-          senal: 'incremento', ejeY: 'ΔA₅₉₃ (muestra − blanco de reactivo)', ejeX: 'Fe²⁺ en el estándar (µM)', uL: 'µmol Fe²⁺/L', mL_: 'mmol Fe²⁺/L', uG: 'µmol Fe²⁺/g', mgG: 'mg Fe²⁺/g', pmEq: 55.845 }
+          senal: 'incremento', ejeY: 'ΔA₅₉₃ (muestra − blanco de reactivo)', ejeX: 'Fe²⁺ en el estándar (µM)', uL: 'µmol Fe²⁺/L', mL_: 'mmol Fe²⁺/L', uG: 'µmol Fe²⁺/g', mgG: 'mg Fe²⁺/g', pmEq: 55.845,
+          color: ['#2340A8', '#3F5FD4', '#E7ECFB', '#182D78'], placa: ['2340A8', 'EEF1FA'] },
+  dpph: { id: 'dpph', nombre: 'DPPH•', corto: 'DPPH', lambda: 517, eq: 'TE', eqLargo: 'equivalentes de Trolox', estandar: 'Trolox',
+          senal: 'inhibicion', ejeY: '% inhibición', ejeX: 'Trolox en el estándar (µM)', uL: 'µmol TE/L', mL_: 'mmol TE/L', uG: 'µmol TE/g', mgG: 'mg TE/g', pmEq: 250.29,
+          color: ['#7B3F98', '#9A5BB8', '#F2E9F7', '#542869'], placa: ['6E3191', 'F5EFC9'] },
+  folin: { id: 'folin', nombre: 'Fenoles totales (Folin-Ciocalteu)', corto: 'Fenoles', lambda: 765, eq: 'GAE', eqLargo: 'equivalentes de ácido gálico', estandar: 'ácido gálico', masa: true,
+          senal: 'incremento', ejeY: 'ΔA₇₆₅ (muestra − blanco)', ejeX: 'Ácido gálico en el estándar (µg/mL)', uL: 'µg GAE/mL', mL_: 'mg GAE/mL', uG: 'mg GAE/g', mgG: 'mg GAE/g', pmEq: 170.12,
+          color: ['#1B6E8F', '#2E8DB3', '#E3F1F7', '#114A61'], placa: ['1E4E8C', 'EEF1E0'] },
+  bradford: { id: 'bradford', nombre: 'Proteínas (Bradford)', corto: 'Proteínas', lambda: 595, eq: 'BSA', eqLargo: 'equivalentes de albúmina (BSA)', estandar: 'BSA', masa: true,
+          senal: 'incremento', ejeY: 'ΔA₅₉₅ (muestra − blanco)', ejeX: 'BSA en el estándar (µg/mL)', uL: 'µg proteína/mL', mL_: 'mg proteína/mL', uG: 'mg proteína/g', mgG: 'mg proteína/g', pmEq: 1,
+          color: ['#3F51B5', '#5C6BC0', '#E8EAF8', '#2A3780'], placa: ['2F3E9E', 'E8E1D2'] }
 };
+const ORDEN_TEC = ['abts', 'frap', 'dpph', 'folin', 'bradford'];
 const EPS_734 = 1.5e4;          // M⁻¹·cm⁻¹, ABTS•+ a 734 nm (Re et al., 1999)
 const AREA_POZO = 0.3696;       // cm², pozo de fondo plano de placa de 96 (diámetro ≈ 6.86 mm)
 
@@ -428,9 +446,42 @@ const PROTOCOLO_FRAP = {
   predil: { suero: 1, plasma: 1, saliva: 1, orina: 10, otro: 1 }
 };
 
+/* DPPH: Brand-Williams et al. (1995) en placa. 180 µL de DPPH• 0.1 mM en metanol + 20 µL de muestra o estándar,
+   30 min en oscuridad, lectura a 517 nm. Curva de Trolox en concentración del estándar (mismo volumen que la muestra). */
+const PROTOCOLO_DPPH = {
+  version: 1, formato: 'Placa de 96 pozos, fondo plano',
+  vRad: 180, vMuestra: 20, lambda: 517, tLectura: 30, temp: 25,
+  dpph_stock_mM: 1, dpph_stock_mL: 10, dpph_mM: 0.1, solvente: 'metanol',
+  trolox_mM: 2, trolox_mL: 10,
+  estandares: [0, 50, 100, 150, 200, 250, 300], vEstandar_uL: 500,
+  replicas: 3, r2_min: 0.995, cv_max: 10, inh_min: 20, inh_max: 80,
+  predil: { suero: 1, plasma: 1, saliva: 1, orina: 1, otro: 1 }
+};
+/* Folin-Ciocalteu: proporción de Ainsworth y Gillespie (2007) — muestra : F-C 10 % : Na2CO3 700 mM = 1 : 2 : 8 —
+   escalada a placa: 20 + 40 + 160 µL, 2 h a temperatura ambiente en oscuridad, lectura a 765 nm. Ácido gálico. */
+const PROTOCOLO_FOLIN = {
+  version: 1, formato: 'Placa de 96 pozos, fondo plano',
+  vRad: 200, vMuestra: 20, v_fc: 40, v_carb: 160, lambda: 765, tLectura: 120, temp: 25,
+  fc_pct: 10, carb_mM: 700, carb_mL: 50,
+  galico_ugmL: 1000, galico_mL: 10,
+  estandares: [0, 25, 50, 100, 150, 200, 250], vEstandar_uL: 500,
+  replicas: 3, r2_min: 0.995, cv_max: 10,
+  predil: { suero: 1, plasma: 1, saliva: 1, orina: 1, otro: 1 }
+};
+/* Bradford (1976) en placa: 5 µL de muestra + 250 µL de reactivo de Bradford 1x, 10 min a temperatura ambiente,
+   lectura a 595 nm. BSA de 0 a 1000 µg/mL (intervalo lineal en microplaca). */
+const PROTOCOLO_BRADFORD = {
+  version: 1, formato: 'Placa de 96 pozos, fondo plano',
+  vRad: 250, vMuestra: 5, lambda: 595, tLectura: 10, temp: 25,
+  bsa_ugmL: 2000, bsa_mL: 10, amortiguador: 'amortiguador de las muestras (p. ej. PBS)',
+  estandares: [0, 125, 250, 375, 500, 750, 1000], vEstandar_uL: 200,
+  replicas: 3, r2_min: 0.99, cv_max: 10,
+  predil: { suero: 100, plasma: 100, saliva: 1, orina: 1, otro: 1 }
+};
+
 /* ---------------------------------------------------------------- almacenamiento */
 const K = { ses: 'oxl.sesiones' };
-const pre = t => t === 'frap' ? 'oxl.frap.' : 'oxl.';            // ABTS conserva las claves de la versión anterior
+const pre = t => t === 'abts' ? 'oxl.' : `oxl.${t}.`;            // ABTS conserva las claves de la versión anterior
 const store = {
   get(k, def) { try { const v = localStorage.getItem(k); return v == null ? def : JSON.parse(v); } catch (e) { return def; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
@@ -438,9 +489,10 @@ const store = {
 };
 function tecnica() { const t = store.get('oxl.tecnica', 'abts'); return TEC[t] ? t : 'abts'; }
 function setTecnica(t) { if (TEC[t]) store.set('oxl.tecnica', t); }
+function aplicarColor(t = tecnica()) { const c = TEC[t].color, st = document.body.style; st.setProperty('--acc', c[0]); st.setProperty('--acc2', c[1]); st.setProperty('--acc-bg', c[2]); st.setProperty('--acc-ink', c[3]); document.body.dataset.tec = t; }
 const clave = (nombre, t = tecnica()) => pre(t) + nombre;
 function protocolo(t = tecnica()) {
-  const base = t === 'frap' ? PROTOCOLO_FRAP : PROTOCOLO_BASE;
+  const base = { abts: PROTOCOLO_BASE, frap: PROTOCOLO_FRAP, dpph: PROTOCOLO_DPPH, folin: PROTOCOLO_FOLIN, bradford: PROTOCOLO_BRADFORD }[t] || PROTOCOLO_BASE;
   const p = store.get(clave('protocolo', t), null);
   const out = JSON.parse(JSON.stringify(base));
   if (p && typeof p === 'object') {
@@ -515,7 +567,7 @@ function reactivoFRAP(p, V_mL) { const [a, b, c] = p.proporcion, t = a + b + c; 
 // HCl concentrado (37 %, 12.1 M) para preparar V mL de HCl 40 mM
 const hclConcentrado_uL = (mM, V_mL) => mM / 12100 * V_mL * 1000;
 // Factor del pozo: la muestra se diluye vMuestra en (vRad+vMuestra)
-const factorPozo = p => p.tec === 'frap' ? 1 : (p.vRad + p.vMuestra) / p.vMuestra;
+const factorPozo = p => TEC[p.tec || 'abts'].enPozo ? (p.vRad + p.vMuestra) / p.vMuestra : 1;
 
 /* ---------------------------------------------------------------- ensayo
    %I = (A_control − A_corregida) / A_control × 100
@@ -530,7 +582,7 @@ function inhibicion(aControl, aMuestra, aBlancoColor) {
    ABTS: % inhibición contra el control A0.
    FRAP: ΔA = A_muestra − A_blanco_de_reactivo (S0: reactivo + agua) − A_blanco_de_color. */
 function senal(p, aRef, a, aBlancoColor) {
-  if (p.tec === 'frap') { if (!ok(a) || !ok(aRef)) return NaN; return a - aRef - (ok(aBlancoColor) ? aBlancoColor : 0); }
+  if (TEC[p.tec || 'abts'].senal === 'incremento') { if (!ok(a) || !ok(aRef)) return NaN; return a - aRef - (ok(aBlancoColor) ? aBlancoColor : 0); }
   return inhibicion(aRef, a, aBlancoColor);
 }
 
@@ -561,7 +613,7 @@ function regresion(xs, ys) {
    C muestra (µmol TE/L) = [Trolox]pozo × factor del pozo × dilución previa */
 function evaluarMuestra(o) {
   const { p, curva, aControl, lecturas, aBlancoColor, predil } = o;
-  const T = TEC[p.tec || 'abts'], frap = p.tec === 'frap';
+  const T = TEC[p.tec || 'abts'], frap = T.senal === 'incremento';
   const A = (lecturas || []).map(num).filter(ok);
   const r = { n: A.length, aMedia: media(A), cvA: cv(A), alertas: [] };
   if (!A.length) { r.vacia = true; return r; }
@@ -581,10 +633,10 @@ function evaluarMuestra(o) {
     if (r.inh > curva.ymax) { r.alertas.push(['err', `Señal (${fs(r.inh)}) por encima del estándar más alto: diluye más la muestra`]); r.fuera = 'alto'; }
     else if (r.inh < curva.ymin) { r.alertas.push(['err', `Señal (${fs(r.inh)}) por debajo del estándar más bajo con señal: usa menos dilución`]); r.fuera = 'bajo'; }
   }
-  if (!frap && !r.fuera && (r.inh < p.inh_min || r.inh > p.inh_max)) r.alertas.push(['warn', `Inhibición fuera de la ventana recomendada (${p.inh_min}–${p.inh_max} %)`]);
+  if (!frap && ok(p.inh_min) && !r.fuera && (r.inh < p.inh_min || r.inh > p.inh_max)) r.alertas.push(['warn', `Inhibición fuera de la ventana recomendada (${p.inh_min}–${p.inh_max} %)`]);
   if (ok(curva.LOQ) && ok(r.tPozo) && r.tPozo < curva.LOQ && !r.fuera) { r.alertas.push(['warn', 'Por debajo del límite de cuantificación de la curva']); r.bajoLOQ = true; }
   if (ok(r.uM) && r.uM < 0) { r.alertas.push(['err', 'Resultado negativo: revisa blancos o curva']); r.negativo = true; }
-  if (!frap && Math.abs(aControl - p.A_objetivo) > p.A_tol) r.alertas.push(['warn', `Control A${p.lambda} = ${f(aControl, 3)} fuera de ${f(p.A_objetivo, 2)} ± ${f(p.A_tol, 2)}`]);
+  if (!frap && ok(p.A_objetivo) && Math.abs(aControl - p.A_objetivo) > p.A_tol) r.alertas.push(['warn', `Control A${p.lambda} = ${f(aControl, 3)} fuera de ${f(p.A_objetivo, 2)} ± ${f(p.A_tol, 2)}`]);
   return r;
 }
 
@@ -733,7 +785,7 @@ function requierePro(nombre) {
   m.innerHTML = `<section class="muro"><div class="muro-txt"><svg class="muro-placa" viewBox="0 0 120 80" aria-hidden="true">${Array.from({ length: 24 }, (_, i) => `<circle cx="${12 + (i % 6) * 19}" cy="${12 + Math.floor(i / 6) * 19}" r="7"/>`).join('')}</svg>
     <h1>${esc(nombre)} es parte de OxidoLab Pro</h1>
     <p class="sub">La calculadora de preparación es gratis. Pro agrega todo lo que pasa después de leer la placa:</p>
-    <ul class="incluye"><li>Protocolos completos de ABTS y FRAP</li><li>Curva de calibración con R², residuales, LOD y LOQ</li><li>Análisis de fluidos biológicos y extractos</li><li>Clasificación automática: válidas, a repetir, rechazadas y fuera de tu rango</li><li>Reporte con figuras para tu tesis o artículo, en PDF, PNG o SVG</li><li>Historial y control de calidad entre corridas</li></ul>
+    <ul class="incluye"><li>Protocolos completos de ABTS, FRAP, DPPH, fenoles totales y proteínas</li><li>Curva de calibración con R², residuales, LOD y LOQ</li><li>Análisis de fluidos biológicos y extractos</li><li>Clasificación automática: válidas, a repetir, rechazadas y fuera de tu rango</li><li>Reporte con figuras para tu tesis o artículo, en PDF, PNG o SVG</li><li>Historial y control de calidad entre corridas</li></ul>
     <a href="calculadora_ABTS_kawaii.html">Usar la calculadora gratis</a></div>${bloqueCompra()}</section>`;
   conectarCompra();
   return false;
@@ -771,6 +823,10 @@ const REFS = [
   { k: 'erel2004', t: 'Erel O. A novel automated direct measurement method for total antioxidant capacity using a new generation, more stable ABTS radical cation. Clin Biochem. 2004;37(4):277-85.', doi: '10.1016/j.clinbiochem.2003.11.015' },
   { k: 'ilyasov2020', t: 'Ilyasov IR, Beloborodov VL, Selivanova IA, Terekhov RP. ABTS/PP decolorization assay of antioxidant capacity reaction pathways. Int J Mol Sci. 2020;21(3):1131.', doi: '10.3390/ijms21031131' },
   { k: 'benzie1996', t: 'Benzie IFF, Strain JJ. The ferric reducing ability of plasma (FRAP) as a measure of "antioxidant power": the FRAP assay. Anal Biochem. 1996;239(1):70-6.', doi: '10.1006/abio.1996.0292' },
+  { k: 'brand1995', t: 'Brand-Williams W, Cuvelier ME, Berset C. Use of a free radical method to evaluate antioxidant activity. LWT Food Sci Technol. 1995;28(1):25-30.', doi: '10.1016/S0023-6438(95)80008-5' },
+  { k: 'singleton1965', t: 'Singleton VL, Rossi JA. Colorimetry of total phenolics with phosphomolybdic-phosphotungstic acid reagents. Am J Enol Vitic. 1965;16(3):144-58.', doi: '' },
+  { k: 'ainsworth2007', t: 'Ainsworth EA, Gillespie KM. Estimation of total phenolic content and other oxidation substrates in plant tissues using Folin-Ciocalteu reagent. Nat Protoc. 2007;2(4):875-7.', doi: '10.1038/nprot.2007.102' },
+  { k: 'bradford1976', t: 'Bradford MM. A rapid and sensitive method for the quantitation of microgram quantities of protein utilizing the principle of protein-dye binding. Anal Biochem. 1976;72:248-54.', doi: '10.1016/0003-2697(76)90527-3' },
   { k: 'ich', t: 'ICH Q2(R1). Validation of analytical procedures: text and methodology. 2005.', doi: '' }
 ];
 
@@ -837,13 +893,16 @@ function aviso(msg, tipo = 'ok') {
 }
 function fechaCorta(iso) { try { return new Date(iso).toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return iso; } }
 
-W.OXL = { acc, PM, TEC, PROTOCOLO_FRAP, tecnica, setTecnica, clave, senal, clasificar, ESTADO, RANGO, reactivoFRAP, hclConcentrado_uL, esPro, activarPro, volverGratis, requierePro, licencia, verificarClave, fechaClave, equipo, huellaEquipo, crearRespaldo, restaurarRespaldo, diasDesdeRespaldo, CONFIG, linkWhatsApp, bloqueCompra, conectarCompra, EPS_734, AREA_POZO, PROTOCOLO_BASE, protocolo, guardarProtocolo, restaurarProtocolo,
+W.OXL = { aplicarColor, acc, PM, TEC, ORDEN_TEC, PROTOCOLO_FRAP, tecnica, setTecnica, clave, senal, clasificar, ESTADO, RANGO, reactivoFRAP, hclConcentrado_uL, esPro, activarPro, volverGratis, requierePro, licencia, verificarClave, fechaClave, equipo, huellaEquipo, crearRespaldo, restaurarRespaldo, diasDesdeRespaldo, CONFIG, linkWhatsApp, bloqueCompra, conectarCompra, EPS_734, AREA_POZO, PROTOCOLO_BASE, protocolo, guardarProtocolo, restaurarProtocolo,
   curvaActual, guardarCurva, sesiones, agregarSesion, borrarSesion, store,
   num, ok, media, de, cv, f, fsig, masa_mg, conc_mM, vol_mL, persulfatoAgregar_uL, radicalStock_uM, pasoOptico_cm,
   dilucionInicial, dilucionAjustada, trabajoNecesario_mL, troloxIntermedio, tablaEstandares, factorPozo, inhibicion, regresion,
   evaluarMuestra, porMasa, UNIDADES, convertir, REFS, grafica, esc, descargar, csv, aviso, fechaCorta };
 })(window);
 </script>
-<script>(function(){const t=OXL.tecnica();document.body.dataset.tec=t;document.querySelectorAll('#tecSel button.prox').forEach(b=>{b.onclick=()=>OXL.aviso(b.dataset.prox+' está en desarrollo y llegará pronto a OxidoLab.');});document.querySelectorAll('#tecSel button[data-t]').forEach(b=>{b.classList.toggle('act',b.dataset.t===t);b.setAttribute('aria-pressed',b.dataset.t===t);b.onclick=()=>{if(b.dataset.t!==t){OXL.setTecnica(b.dataset.t);location.reload();}};});
+<script>(function(){const t=OXL.tecnica();OXL.aplicarColor(t);document.getElementById('tecNombre').textContent=OXL.TEC[t].corto;
+document.querySelectorAll('#tecMenu button[data-t]').forEach(b=>{b.classList.toggle('act',b.dataset.t===t);b.onclick=()=>{if(b.dataset.t!==t){OXL.setTecnica(b.dataset.t);location.reload();}else document.getElementById('tecMenu').open=false;};});
+document.addEventListener('click',e=>{const m=document.getElementById('tecMenu');if(m.open&&!m.contains(e.target))m.open=false;});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('tecMenu').open=false;});
 const m=document.querySelector('.marca small');if(m){const l=OXL.licencia();m.textContent=OXL.esPro()?('Pro'+(l.nombre?' · '+l.nombre:'')):'Versión gratis';}})();</script>
 </body></html>
