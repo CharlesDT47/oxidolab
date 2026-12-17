@@ -127,6 +127,10 @@ footer.pie a{color:var(--ink2)}
 .fila-btn{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .activar{display:flex;gap:8px;align-items:flex-end;border-top:1px solid var(--line);padding-top:14px}
 .activar label{flex:1}
+.equipo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--paper);border:1px dashed #9FB2B6;border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.equipo span{font-size:13.5px;color:var(--ink2);font-weight:700}.equipo b{font-size:20px;letter-spacing:2px;color:var(--ink)}
+.aviso-datos{font-size:13.5px;color:var(--warn);background:var(--warn-bg);border-radius:8px;padding:9px 12px;margin:0 0 14px}
+.restaurar{border-top:1px solid var(--line);margin-top:12px;padding-top:12px;font-size:14px;color:var(--ink2);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .msg-pro{min-height:1.4em;margin:8px 0 0;font-size:14.5px;color:var(--ink2)}.msg-pro.ok{color:var(--ok);font-weight:700}.msg-pro.err{color:var(--err)}
 
 /* ---------- portada */
@@ -538,24 +542,44 @@ const LLAVE_PUBLICA = 'BJpKniqCjpYqbshD8GLiEvyqoxZV5Y5J/PSVHFMqZokjIiIS/03Gud6Eu
 const b64u = { dec(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; const b = atob(s); return Uint8Array.from(b, c => c.charCodeAt(0)); } };
 function hoyAAAAMMDD() { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
 function fechaClave(n) { const s = String(n); return new Date(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8)).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' }); }
+/* ---- equipo: código propio de este navegador + huella del hardware (para ligar licencia y respaldo) */
+function fnv(t) { let h = 0x811c9dc5; for (const ch of String(t)) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); }
+const ALF = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function equipo() {
+  let c = store.get('oxl.equipo', null);
+  if (!/^[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(c || '')) {
+    const r = crypto.getRandomValues(new Uint8Array(8)); c = Array.from(r, x => ALF[x % 32]).join('').replace(/^(.{4})/, '$1-');
+    store.set('oxl.equipo', c);
+  }
+  return c;
+}
+// Huella: datos del equipo que no cambian al borrar el historial ni al actualizar el navegador
+function huellaEquipo() {
+  let gpu = '';
+  try { const g = document.createElement('canvas').getContext('webgl'); const e = g && g.getExtension('WEBGL_debug_renderer_info'); gpu = e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : ''; } catch (e) {}
+  const ua = navigator.userAgentData ? navigator.userAgentData.platform : navigator.platform;
+  return fnv([ua, Intl.DateTimeFormat().resolvedOptions().timeZone, navigator.hardwareConcurrency || '', navigator.deviceMemory || '', gpu.replace(/\(0x[0-9a-f]+\)|\d+\.\d+[\d.]*/gi, '')].join('|'));
+}
+/* Clave OXL2-<base64url("AAAAMMDD|ID|EQUIPO|Nombre" + firma)>: firmada, con vencimiento, ligada a un equipo */
 async function verificarClave(clave) {
   try {
     const t = String(clave || '').trim().replace(/\s+/g, '');
-    if (!/^OXL1-[A-Za-z0-9_-]+$/.test(t)) return { ok: false, motivo: 'La clave no tiene el formato correcto. Cópiala completa, empieza con OXL1-.' };
+    if (/^OXL1-/.test(t)) return { ok: false, motivo: 'Esta clave es de una versión anterior. Pide una nueva con el código de este equipo.' };
+    if (!/^OXL2-[A-Za-z0-9_-]+$/.test(t)) return { ok: false, motivo: 'La clave no tiene el formato correcto. Cópiala completa, empieza con OXL2-.' };
     const bytes = b64u.dec(t.slice(5));
-    if (bytes.length < 70) return { ok: false, motivo: 'La clave está incompleta. Cópiala completa.' };
+    if (bytes.length < 80) return { ok: false, motivo: 'La clave está incompleta. Cópiala completa.' };
     const datos = bytes.slice(0, bytes.length - 64), firma = bytes.slice(bytes.length - 64);
     const llave = await crypto.subtle.importKey('raw', b64u.dec(LLAVE_PUBLICA.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
-    const valida = await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, llave, firma, datos);
-    if (!valida) return { ok: false, motivo: 'Esta clave no es válida.' };
-    const [exp, id] = new TextDecoder().decode(datos).split('|');
+    if (!await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, llave, firma, datos)) return { ok: false, motivo: 'Esta clave no es válida.' };
+    const [exp, id, eq, nombre] = new TextDecoder().decode(datos).split('|');
+    if (eq !== equipo()) return { ok: false, motivo: `Esta clave pertenece a otra computadora (equipo ${eq}). El código de esta es ${equipo()}: pide tu clave con ese código.` };
     if (+exp < hoyAAAAMMDD()) return { ok: false, motivo: `Esta clave venció el ${fechaClave(exp)}. Renueva tu suscripción para recibir la del nuevo mes.` };
-    return { ok: true, exp: +exp, id };
+    return { ok: true, exp: +exp, id, equipo: eq, nombre: nombre || '' };
   } catch (e) { return { ok: false, motivo: 'No se pudo comprobar la clave en este navegador.' }; }
 }
 function licencia() { return store.get('oxl.licencia', null); }
-function esPro() { const l = licencia(); return !!(l && l.plan === 'pro' && +l.exp >= hoyAAAAMMDD()); }
-async function activarPro(clave) { const r = await verificarClave(clave); if (r.ok) store.set('oxl.licencia', { plan: 'pro', exp: r.exp, id: r.id, clave: String(clave).trim(), desde: new Date().toISOString() }); return r; }
+function esPro() { const l = licencia(); return !!(l && l.plan === 'pro' && +l.exp >= hoyAAAAMMDD() && l.equipo === equipo()); }
+async function activarPro(clave) { const r = await verificarClave(clave); if (r.ok) store.set('oxl.licencia', { plan: 'pro', exp: r.exp, id: r.id, equipo: r.equipo, nombre: r.nombre, clave: String(clave).trim().replace(/\s+/g, ''), desde: new Date().toISOString() }); return r; }
 function volverGratis() { store.del('oxl.licencia'); }
 const linkWhatsApp = texto => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(texto)}`;
 function bloqueCompra() {
@@ -563,16 +587,33 @@ function bloqueCompra() {
   const sus = CONFIG.linkSuscripcion
     ? `<a class="btn grande" href="${esc(CONFIG.linkSuscripcion)}" target="_blank" rel="noopener">Suscribirme por $${CONFIG.precio} al mes</a>`
     : `<a class="btn grande" href="${linkWhatsApp(`Hola, quiero suscribirme a OxidoLab Pro ($${CONFIG.precio} al mes).`)}" target="_blank" rel="noopener">Suscribirme por $${CONFIG.precio} al mes</a>`;
+  const eq = equipo();
   return `<div class="compra">
     ${vencida ? `<p class="alerta warn">Tu acceso Pro venció el ${fechaClave(l.exp)}. Renueva para seguir usando el análisis y los reportes.</p>` : ''}
     <div class="precio"><span class="monto">$${CONFIG.precio}</span><span class="per">MXN al mes</span></div>
-    <ol class="pasos-compra"><li>Suscríbete con Mercado Pago: tarjeta, saldo, Oxxo o transferencia.</li><li>Mándanos tu comprobante por WhatsApp.</li><li>Te enviamos tu clave del mes y la pegas aquí.</li></ol>
-    <div class="fila-btn">${sus}<a class="btn sec" href="${linkWhatsApp('Hola, ya pagué OxidoLab Pro. Te envío mi comprobante para recibir mi clave.')}" target="_blank" rel="noopener">Ya pagué: pedir mi clave</a></div>
-    <form class="activar" onsubmit="return false"><label class="campo">Clave de activación<input id="clavePro" autocomplete="off" spellcheck="false" placeholder="OXL1-…"></label><button id="btnPro" type="submit">Activar Pro</button></form>
+    <ol class="pasos-compra"><li>Suscríbete con Mercado Pago: tarjeta, saldo, Oxxo o transferencia.</li><li>Mándanos tu comprobante y el código de este equipo por WhatsApp.</li><li>Te enviamos tu clave del mes para esta computadora y la pegas aquí.</li></ol>
+    <div class="fila-btn">${sus}<a class="btn sec" href="${linkWhatsApp(`Hola, ya pagué OxidoLab Pro. Te envío mi comprobante.\nNombre: \nCódigo de mi equipo: ${eq}`)}" target="_blank" rel="noopener">Ya pagué: pedir mi clave</a></div>
+    <div class="equipo"><span>Código de este equipo</span><b>${eq}</b><button type="button" class="sec mini" onclick="navigator.clipboard&&navigator.clipboard.writeText('${eq}');this.textContent='Copiado'">Copiar</button></div>
+    <p class="aviso-datos">Tu clave funciona solo en esta computadora y este navegador. Si borras el historial, las cookies o los datos de navegación, se pierden tu licencia y tus datos; con Pro puedes descargar un respaldo para recuperarlos.</p>
+    <form class="activar" onsubmit="return false"><label class="campo">Clave de activación<input id="clavePro" autocomplete="off" spellcheck="false" placeholder="OXL2-…"></label><button id="btnPro" type="submit">Activar Pro</button></form>
     <p id="msgPro" class="msg-pro" role="status"></p>
+    <div class="restaurar">¿Borraste los datos del navegador? <label class="btn sec mini">Restaurar mi registro (JSON)<input type="file" id="impRegistro" accept=".json,application/json" hidden></label></div>
   </div>`;
 }
 function conectarCompra(alActivar) {
+  const f = document.getElementById('impRegistro');
+  if (f) f.onchange = e => {
+    const fl = e.target.files[0]; if (!fl) return;
+    const rd = new FileReader(), m = document.getElementById('msgPro');
+    rd.onload = () => {
+      let d; try { d = JSON.parse(String(rd.result).replace(/^\ufeff/, '')); } catch (x) { m.className = 'msg-pro err'; m.textContent = 'El archivo no es un registro de OxidoLab.'; return; }
+      const r = restaurarRespaldo(d);
+      if (!r.ok) { m.className = 'msg-pro err'; m.textContent = r.motivo; return; }
+      m.className = 'msg-pro ok'; m.textContent = r.pro ? 'Registro restaurado: tus datos y tu licencia Pro están de vuelta.' : 'Datos restaurados. Tu licencia venció: renueva para recibir la clave del mes.';
+      setTimeout(() => location.reload(), 1200);
+    };
+    rd.readAsText(fl); e.target.value = '';
+  };
   const b = document.getElementById('btnPro'); if (!b) return;
   b.onclick = async () => {
     const m = document.getElementById('msgPro'); m.className = 'msg-pro'; m.textContent = 'Comprobando…';
@@ -592,6 +633,30 @@ function requierePro(nombre) {
   conectarCompra();
   return false;
 }
+
+/* ---- respaldo: todos los datos + licencia, ligado a esta computadora */
+function crearRespaldo() {
+  const datos = {};
+  for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith('oxl.') && k !== 'oxl.ultimoRespaldo') datos[k] = localStorage.getItem(k); }
+  const l = licencia() || {};
+  const r = { app: 'OxidoLab', tipo: 'registro', version: 2, creado: new Date().toISOString(),
+    equipo: { codigo: equipo(), huella: huellaEquipo() }, licencia: { nombre: l.nombre || '', vence: l.exp || null, clave: l.clave || '' },
+    resumen: { sesiones: sesiones().length }, datos };
+  r.control = fnv(JSON.stringify([r.equipo, r.licencia, r.datos]));   // detecta archivos modificados a mano
+  store.set('oxl.ultimoRespaldo', r.creado);
+  return r;
+}
+function restaurarRespaldo(r) {
+  if (!r || r.app !== 'OxidoLab' || !r.datos) return { ok: false, motivo: 'El archivo no es un respaldo de OxidoLab.' };
+  if (r.version >= 2) {
+    if (r.control !== fnv(JSON.stringify([r.equipo, r.licencia, r.datos]))) return { ok: false, motivo: 'El respaldo fue modificado y no se puede restaurar.' };
+    if (r.equipo.huella !== huellaEquipo()) return { ok: false, motivo: `Este respaldo es de otra computadora (equipo ${r.equipo.codigo}). Los respaldos solo se restauran en el equipo donde se crearon.` };
+  }
+  Object.keys(r.datos).forEach(k => { if (k.startsWith('oxl.')) localStorage.setItem(k, r.datos[k]); });
+  if (r.equipo && r.equipo.codigo) store.set('oxl.equipo', r.equipo.codigo);
+  return { ok: true, pro: esPro() };
+}
+function diasDesdeRespaldo() { const f = store.get('oxl.ultimoRespaldo', null); return f ? Math.floor((Date.now() - new Date(f)) / 864e5) : null; }
 
 /* ---------------------------------------------------------------- referencias */
 const REFS = [
@@ -652,7 +717,7 @@ function acc(claro = 0) {
 
 /* ---------------------------------------------------------------- exportar */
 function descargar(nombre, texto, tipo = 'text/csv;charset=utf-8') {
-  const blob = new Blob(['\ufeff' + texto], { type: tipo });
+  const blob = new Blob([(tipo.startsWith('text/csv') ? '\ufeff' : '') + texto], { type: tipo });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nombre;
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
@@ -667,7 +732,7 @@ function aviso(msg, tipo = 'ok') {
 }
 function fechaCorta(iso) { try { return new Date(iso).toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return iso; } }
 
-W.OXL = { acc, PM, TEC, PROTOCOLO_FRAP, tecnica, setTecnica, clave, senal, clasificar, ESTADO, RANGO, reactivoFRAP, hclConcentrado_uL, esPro, activarPro, volverGratis, requierePro, licencia, verificarClave, fechaClave, CONFIG, linkWhatsApp, bloqueCompra, conectarCompra, EPS_734, AREA_POZO, PROTOCOLO_BASE, protocolo, guardarProtocolo, restaurarProtocolo,
+W.OXL = { acc, PM, TEC, PROTOCOLO_FRAP, tecnica, setTecnica, clave, senal, clasificar, ESTADO, RANGO, reactivoFRAP, hclConcentrado_uL, esPro, activarPro, volverGratis, requierePro, licencia, verificarClave, fechaClave, equipo, huellaEquipo, crearRespaldo, restaurarRespaldo, diasDesdeRespaldo, CONFIG, linkWhatsApp, bloqueCompra, conectarCompra, EPS_734, AREA_POZO, PROTOCOLO_BASE, protocolo, guardarProtocolo, restaurarProtocolo,
   curvaActual, guardarCurva, sesiones, agregarSesion, borrarSesion, store,
   num, ok, media, de, cv, f, fsig, masa_mg, conc_mM, vol_mL, persulfatoAgregar_uL, radicalStock_uM, pasoOptico_cm,
   dilucionInicial, dilucionAjustada, trabajoNecesario_mL, troloxIntermedio, tablaEstandares, factorPozo, inhibicion, regresion,
@@ -675,5 +740,5 @@ W.OXL = { acc, PM, TEC, PROTOCOLO_FRAP, tecnica, setTecnica, clave, senal, clasi
 })(window);
 </script>
 <script>(function(){const t=OXL.tecnica();document.body.dataset.tec=t;document.querySelectorAll('#tecSel button.prox').forEach(b=>{b.onclick=()=>OXL.aviso(b.dataset.prox+' está en desarrollo y llegará pronto a OxidoLab.');});document.querySelectorAll('#tecSel button[data-t]').forEach(b=>{b.classList.toggle('act',b.dataset.t===t);b.setAttribute('aria-pressed',b.dataset.t===t);b.onclick=()=>{if(b.dataset.t!==t){OXL.setTecnica(b.dataset.t);location.reload();}};});
-const m=document.querySelector('.marca small');if(m){const l=OXL.licencia();m.textContent=OXL.esPro()?'Pro activo':'Versión gratis';}})();</script>
+const m=document.querySelector('.marca small');if(m){const l=OXL.licencia();m.textContent=OXL.esPro()?('Pro'+(l.nombre?' · '+l.nombre:'')):'Versión gratis';}})();</script>
 </body></html>
